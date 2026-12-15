@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Русско-японская война</title>
+<meta name="claude:search" content="Учебная игра-карта по Русско-японской войне 1904–1905 годов для подготовки к ЕГЭ и ОГЭ. Восемь точек на карте Дальнего Востока — от КВЖД до Портсмутского мира, в каждой даторубка, вопросы на личности и задания «расставь». Японские мотивы: падающие лепестки сакуры, зонтики и море в волнах в духе гравюр. После мира карта меняется, в конце игрок получает судьбу.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Lazydog;src:url(assets/fonts/Lazydog.ttf) format("truetype");font-display:swap}
+:root{color-scheme:light;--paper:#fbfaf6;--line:#e7eaf2;--navy:#1f3c8f;--navy2:#162c6b;--or:#f0861f;--pu:#7a4fc4;--sky:#7f9de3;--sea:#dbe4f6;--land:#ecebe3;--ink:#1d2350;--mut:#5b6070;--ok:#2f8f5b;--bad:#d14b2f;--hand:Lazydog,Nunito,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:700 17px/1.45 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip;background:var(--paper) repeating-linear-gradient(var(--paper) 0 33px,var(--line) 33px 34px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+h1,h2,h3{margin:0;font-family:var(--hand);font-weight:400;line-height:1.02;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px,env(safe-area-inset-right,0px)) 40px max(4vw,16px,env(safe-area-inset-left,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.top h1{font-size:clamp(32px,4.2vw,50px);color:var(--navy)}
+.top h1 span{color:var(--or)}
+.lk{height:52px;width:auto;display:block}
+.score{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--navy);border-radius:999px;padding:6px 8px 6px 18px;box-shadow:0 5px 0 rgba(31,60,143,.18)}
+.score b{font-family:var(--hand);font-weight:400;font-size:26px;color:var(--navy)}
+.score small{font-size:14px;color:var(--mut)}
+.bar{width:120px;height:12px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .4s}
+.mapcard{position:relative;background:#fff;border:4px solid var(--navy);border-radius:28px;overflow:hidden;box-shadow:0 10px 0 #dfe3ec}
+.maphead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:#fff;padding:12px 22px}
+.maphead h2{font-size:clamp(22px,3vw,30px)}
+.maphead p{margin:0;font-size:15px;color:#cfd8f3}
+.mscroll{overflow-x:auto;background:var(--sea)}
+.map{display:block;width:100%;height:auto;background:var(--sea)}
+.reg{cursor:pointer;transition:filter .15s,transform .15s;outline:none}
+.reg path{stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.reg .hit{fill:transparent;stroke:none}
+.reg.hov path{stroke:var(--or);stroke-width:3;filter:brightness(1.15) drop-shadow(0 3px 4px rgba(29,35,80,.35))}
+.reg.hov .lbl{font-size:25px}
+.tip{position:absolute;z-index:5;pointer-events:none;background:#fff;border:3px solid var(--c,var(--navy));border-radius:14px;padding:8px 12px;font-size:14px;line-height:1.3;box-shadow:0 8px 18px -8px rgba(29,35,80,.5);max-width:240px}
+.tip b{display:block;font-family:var(--hand);font-weight:400;font-size:20px;color:var(--c,var(--navy))}
+.rl:focus-visible .hit{stroke:var(--or);stroke-width:3}
+.reg.done path{fill-opacity:.55}
+.lbl{font-family:Lazydog,Nunito,sans-serif;font-size:22px;fill:#fff;paint-order:stroke;stroke-width:5px}
+.lbl.dk{fill:var(--ink);stroke:#fff}
+.sub{font:800 13px Nunito,sans-serif;fill:#fff;paint-order:stroke;stroke-width:4px}
+#map>.sub{pointer-events:none}
+.sub.dk{fill:var(--ink);stroke:#fff}
+.pin{pointer-events:none}
+.hint{position:absolute;left:18px;bottom:16px;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.hint img{width:86px;height:auto}
+.hint span{background:#fff;border:3px solid var(--navy);border-radius:16px 16px 16px 4px;padding:8px 14px;font-size:15px;max-width:230px;margin-bottom:46px}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;margin-top:20px}
+.panel{background:#fff;border:3px solid var(--navy);border-radius:22px;padding:18px 20px}
+.panel h3{font-size:24px;color:var(--navy);margin-bottom:10px}
+.leg{display:grid;gap:10px;font-size:16px}
+.leg div{display:flex;align-items:center;gap:12px}
+.leg i{width:30px;height:20px;border-radius:6px;flex:none}
+.regs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.rb{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:3px solid var(--c);border-radius:16px;padding:10px 14px;min-height:64px;transition:transform .12s}
+.rb:hover{transform:translateY(-2px)}
+.rb .dot{width:16px;height:16px;border-radius:50%;background:var(--c);flex:none}
+.rb b{display:block;font-size:16px;line-height:1.2}
+.rb small{display:block;font-size:13px;color:var(--mut)}
+.rb .st{margin-left:auto;font-family:var(--hand);font-size:20px;color:var(--c);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;font-family:var(--hand);font-size:22px;box-shadow:0 5px 0 rgba(29,35,80,.2);transition:transform .12s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn:active{transform:translateY(3px)}
+.btn[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+.b-or{background:var(--or);color:#fff}.b-nv{background:var(--navy);color:#fff}.b-wh{background:#fff;color:var(--ink);border:3px solid var(--navy)}
+/* испытание */
+#game{position:fixed;inset:0;z-index:20;background:rgba(22,44,107,.55);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.gbox{width:min(920px,100%);max-height:100%;overflow:auto;background:var(--paper);border:4px solid var(--c);border-radius:26px;box-shadow:0 30px 60px -20px rgba(10,12,40,.6)}
+.ghead{position:sticky;top:0;z-index:2;background:var(--c);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px}
+.ghead h2{font-size:clamp(24px,3.4vw,34px)}
+.ghead small{display:block;font-size:14px;opacity:.9}
+.x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:24px;flex:none}
+.steps{display:flex;gap:8px;padding:14px 20px 0;flex-wrap:wrap}
+.steps span{font-family:var(--hand);font-size:18px;padding:4px 14px;border-radius:999px;background:#fff;border:2px solid var(--line);color:var(--mut)}
+.steps span.on{background:var(--c);border-color:var(--c);color:#fff}
+.steps span.ok{border-color:var(--c);color:var(--c)}
+.gbody{padding:18px 20px 22px}
+.task h3{font-size:clamp(26px,3.4vw,34px);color:var(--navy)}
+.task .how{margin:4px 0 16px;color:var(--mut);font-size:15px}
+.qcard{background:#fff;border:3px solid var(--navy);border-radius:20px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.qcard img{width:92px;height:auto}
+.qn{font-size:14px;color:var(--mut)}
+.qt{font-size:clamp(19px,2.4vw,23px);line-height:1.35;font-weight:800}
+.timer{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:12px}
+.timer i{display:block;height:100%;width:100%;background:var(--or);transform-origin:left}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.opt{min-height:58px;border-radius:16px;border:3px solid var(--navy);background:#fff;font-size:19px;font-weight:800;padding:8px 12px;transition:transform .1s}
+.opt:hover{transform:translateY(-2px)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;transform:none}
+.fb{min-height:28px;margin-top:12px;font-size:16px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.deck{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;padding:12px;border:3px dashed var(--line);border-radius:18px;background:#fff}
+.chip{border:3px solid var(--navy);background:#fff;border-radius:14px;padding:8px 14px;font-size:16px;font-weight:800;line-height:1.25;text-align:left;touch-action:manipulation}
+.chip.sel{background:var(--navy);color:#fff;transform:rotate(-1.5deg)}
+.chip.ok{border-color:var(--ok);background:#e7f5ec}
+.chip.bad{border-color:var(--bad);background:#fbe9e4}
+.chip em{display:block;font-style:normal;font-size:13px;color:var(--bad)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:14px}
+.bin{border:3px solid var(--c);border-radius:18px;background:#fff;min-height:130px;display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden}
+.bin>b{display:block;background:var(--c);color:#fff;font-family:var(--hand);font-weight:400;font-size:20px;padding:8px 12px;line-height:1.1}
+.bin .in{display:flex;flex-direction:column;gap:8px;padding:10px;flex:1}
+.bin.hot{box-shadow:0 0 0 4px var(--or)}
+.ord{display:grid;gap:10px}
+.oi{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--navy);border-radius:16px;padding:8px 10px 8px 14px;font-weight:800}
+.oi .n{font-family:var(--hand);font-size:22px;color:var(--or);width:26px;flex:none}
+.oi span{flex:1}
+.oi button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--paper);font-size:20px;flex:none}
+.oi.ok{border-color:var(--ok);background:#e7f5ec}
+.oi.bad{border-color:var(--bad);background:#fbe9e4}
+.oi em{font-style:normal;font-size:13px;color:var(--bad);white-space:nowrap}
+.res{text-align:center;padding:10px 0}
+.res img{width:150px}
+.res .big{font-family:var(--hand);font-size:64px;color:var(--c);line-height:1}
+.res p{margin:8px auto 16px;max-width:34em}
+.stars{font-size:40px;letter-spacing:6px;color:var(--or)}
+.rul{display:grid;gap:12px;margin:14px 0 18px}
+.ru{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:#fff;border:3px solid var(--navy);border-radius:18px;padding:14px 16px}
+.ru .num{margin:0;width:44px;height:44px;border-radius:50%;background:var(--or);color:#fff;font-family:var(--hand);font-size:24px;display:flex;align-items:center;justify-content:center}
+.ru h3{font-size:24px;color:var(--navy)}
+.ru p{margin:4px 0 0;font-size:16px}
+.tm{display:inline-block;background:var(--or);color:#fff;border-radius:8px;padding:0 8px;font-size:14px;white-space:nowrap}
+.legs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.legs span{display:inline-flex;align-items:center;gap:6px;font-size:14px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px 10px}
+.legs i{width:14px;height:14px;border-radius:4px}
+.final{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:20px;background:var(--navy);color:#fff;border-radius:22px;padding:20px 24px}
+.final h3{font-size:clamp(28px,4vw,40px)}
+.final p{margin:6px 0 0;color:#d9e1f7}
+.tier{font-family:var(--hand);font-size:clamp(40px,6vw,64px);color:var(--or)}
+.small{font-size:14px;color:var(--mut);margin-top:10px}
+@media(max-width:760px){.below{grid-template-columns:minmax(0,1fr)}.hint{display:none}.map{width:700px;max-width:none}}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}.qcard{grid-template-columns:minmax(0,1fr)}.qcard img{display:none}.bar{width:70px}.rul{display:grid;gap:12px;margin:14px 0 18px}
+.ru{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:#fff;border:3px solid var(--navy);border-radius:18px;padding:14px 16px}
+.ru .num{margin:0;width:44px;height:44px;border-radius:50%;background:var(--or);color:#fff;font-family:var(--hand);font-size:24px;display:flex;align-items:center;justify-content:center}
+.ru h3{font-size:24px;color:var(--navy)}
+.ru p{margin:4px 0 0;font-size:16px}
+.tm{display:inline-block;background:var(--or);color:#fff;border-radius:8px;padding:0 8px;font-size:14px;white-space:nowrap}
+.legs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.legs span{display:inline-flex;align-items:center;gap:6px;font-size:14px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:3px 10px}
+.legs i{width:14px;height:14px;border-radius:4px}
+.final{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+:root{--sakura:#f6c9d6;--sakura2:#eaa3b8}
+.mk{cursor:pointer;outline:none}
+.mk .dotm{stroke:#fff;stroke-width:4;transition:r .15s}
+.mk .ring{fill:none;stroke-width:3;opacity:0;transition:opacity .15s}
+.mk .hit{fill:transparent;stroke:none}
+.mk.hov .ring{opacity:1}
+.mk.hov .dotm{filter:drop-shadow(0 3px 4px rgba(29,35,80,.45))}
+.mk.hov .lbl{font-size:25px}
+.mk:focus-visible .ring{opacity:1;stroke:var(--or)}
+.mk.done .dotm{fill-opacity:.65}
+.ck{font:900 16px Nunito,sans-serif;fill:#fff;pointer-events:none}
+.ctry{font:800 15px Nunito,sans-serif;fill:#8f94a8;letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.seal{font:italic 800 14px Nunito,sans-serif;fill:#6f86c4;pointer-events:none;paint-order:stroke;stroke:#e6edf9;stroke-width:4px}
+.town{font:800 12px Nunito,sans-serif;fill:var(--mut);paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
+.route{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.final .fate{font-family:var(--hand);font-size:clamp(30px,4.4vw,46px);color:var(--or);line-height:1.05}
+.final img{width:120px}
+.rb .st{font-size:16px;flex:none}.regs{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+#kw,#ss{transition:fill .6s}
+#map .after{opacity:0;transition:opacity .6s}#map.peace .after{opacity:1}#map.peace .before{opacity:0}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+.petal{position:absolute;top:-40px;width:16px;height:12px;animation:fall linear infinite;opacity:.85}
+.petal svg{width:100%;height:100%;display:block;animation:sway ease-in-out infinite alternate}
+@keyframes fall{to{transform:translate3d(var(--dx,60px),112vh,0)}}
+@keyframes sway{from{transform:rotate(-30deg) translateX(-10px)}to{transform:rotate(40deg) translateX(10px)}}
+#game{z-index:20}
+.wrap{position:relative;z-index:2}
+.top h1{display:flex;align-items:center;gap:12px}
+.kasa{width:58px;height:58px;flex:none}
+.kasa.k2{width:44px;height:44px;transform:rotate(14deg)}
+.final{position:relative;overflow:hidden}
+.final .kbig{position:absolute;right:150px;top:-20px;width:120px;height:120px;opacity:.25;transform:rotate(-12deg)}
+@media(max-width:760px){.kasa{width:42px;height:42px}.kasa.k2{display:none}.final .kbig{display:none}}
+@media(prefers-reduced-motion:reduce){.sky{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="kasa" viewBox="0 0 100 100"><path d="M8 46 Q50 -2 92 46 Q81 40 71 46 Q61 40 50 46 Q39 40 29 46 Q19 40 8 46Z" fill="#f0861f"/><path d="M50 8 L29 46 M50 8 L50 46 M50 8 L71 46 M50 8 L12 44 M50 8 L88 44" stroke="#fff" stroke-width="2.4" fill="none" opacity=".75"/><path d="M8 46 Q50 -2 92 46" fill="none" stroke="#1f3c8f" stroke-width="3"/><circle cx="50" cy="8" r="4" fill="#1f3c8f"/><path d="M50 46 L50 88 Q50 95 43 94" fill="none" stroke="#1f3c8f" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="kasa2" viewBox="0 0 100 100"><path d="M8 46 Q50 -2 92 46 Q81 40 71 46 Q61 40 50 46 Q39 40 29 46 Q19 40 8 46Z" fill="#7a4fc4"/><path d="M50 8 L29 46 M50 8 L50 46 M50 8 L71 46 M50 8 L12 44 M50 8 L88 44" stroke="#fff" stroke-width="2.4" fill="none" opacity=".75"/><path d="M8 46 Q50 -2 92 46" fill="none" stroke="#1f3c8f" stroke-width="3"/><circle cx="50" cy="8" r="4" fill="#1f3c8f"/><path d="M50 46 L50 88 Q50 95 43 94" fill="none" stroke="#1f3c8f" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="petal" viewBox="0 0 20 16"><path d="M10 15 C2 12 0 5 4 2 C6 0 9 1 10 4 C11 1 14 0 16 2 C20 5 18 12 10 15Z" fill="#f6c9d6"/><path d="M10 13 L10 5" stroke="#eaa3b8" stroke-width="1.3" stroke-linecap="round"/></symbol>
+</defs></svg><div class="sky" aria-hidden="true"><div class="petal" style="left:0%;animation-duration:11s;animation-delay:-0s;--dx:-40px;width:15px;height:12px"><svg style="animation-duration:2s"><use href="#petal"/></svg></div><div class="petal" style="left:53%;animation-duration:18s;animation-delay:-13s;--dx:-3px;width:20px;height:15px"><svg style="animation-duration:3s"><use href="#petal"/></svg></div><div class="petal" style="left:6%;animation-duration:16s;animation-delay:-9s;--dx:34px;width:15px;height:18px"><svg style="animation-duration:4s"><use href="#petal"/></svg></div><div class="petal" style="left:59%;animation-duration:14s;animation-delay:-5s;--dx:71px;width:20px;height:13px"><svg style="animation-duration:2s"><use href="#petal"/></svg></div><div class="petal" style="left:12%;animation-duration:12s;animation-delay:-1s;--dx:-32px;width:15px;height:16px"><svg style="animation-duration:3s"><use href="#petal"/></svg></div><div class="petal" style="left:65%;animation-duration:19s;animation-delay:-14s;--dx:5px;width:20px;height:19px"><svg style="animation-duration:4s"><use href="#petal"/></svg></div><div class="petal" style="left:18%;animation-duration:17s;animation-delay:-10s;--dx:42px;width:15px;height:14px"><svg style="animation-duration:2s"><use href="#petal"/></svg></div><div class="petal" style="left:71%;animation-duration:15s;animation-delay:-6s;--dx:79px;width:20px;height:17px"><svg style="animation-duration:3s"><use href="#petal"/></svg></div><div class="petal" style="left:24%;animation-duration:13s;animation-delay:-2s;--dx:-24px;width:15px;height:12px"><svg style="animation-duration:4s"><use href="#petal"/></svg></div><div class="petal" style="left:77%;animation-duration:11s;animation-delay:-15s;--dx:13px;width:20px;height:15px"><svg style="animation-duration:2s"><use href="#petal"/></svg></div><div class="petal" style="left:30%;animation-duration:18s;animation-delay:-11s;--dx:50px;width:15px;height:18px"><svg style="animation-duration:3s"><use href="#petal"/></svg></div><div class="petal" style="left:83%;animation-duration:16s;animation-delay:-7s;--dx:87px;width:20px;height:13px"><svg style="animation-duration:4s"><use href="#petal"/></svg></div><div class="petal" style="left:36%;animation-duration:14s;animation-delay:-3s;--dx:-16px;width:15px;height:16px"><svg style="animation-duration:2s"><use href="#petal"/></svg></div><div class="petal" style="left:89%;animation-duration:12s;animation-delay:-16s;--dx:21px;width:20px;height:19px"><svg style="animation-duration:3s"><use href="#petal"/></svg></div><div class="petal" style="left:42%;animation-duration:19s;animation-delay:-12s;--dx:58px;width:15px;height:14px"><svg style="animation-duration:4s"><use href="#petal"/></svg></div><div class="petal" style="left:95%;animation-duration:17s;animation-delay:-8s;--dx:95px;width:20px;height:17px"><svg style="animation-duration:2s"><use href="#petal"/></svg></div><div class="petal" style="left:48%;animation-duration:15s;animation-delay:-4s;--dx:-8px;width:15px;height:12px"><svg style="animation-duration:3s"><use href="#petal"/></svg></div><div class="petal" style="left:1%;animation-duration:13s;animation-delay:-0s;--dx:29px;width:20px;height:15px"><svg style="animation-duration:4s"><use href="#petal"/></svg></div><div class="petal" style="left:54%;animation-duration:11s;animation-delay:-13s;--dx:66px;width:15px;height:18px"><svg style="animation-duration:2s"><use href="#petal"/></svg></div><div class="petal" style="left:7%;animation-duration:18s;animation-delay:-9s;--dx:-37px;width:20px;height:13px"><svg style="animation-duration:3s"><use href="#petal"/></svg></div><div class="petal" style="left:60%;animation-duration:16s;animation-delay:-5s;--dx:0px;width:15px;height:16px"><svg style="animation-duration:4s"><use href="#petal"/></svg></div><div class="petal" style="left:13%;animation-duration:14s;animation-delay:-1s;--dx:37px;width:20px;height:19px"><svg style="animation-duration:2s"><use href="#petal"/></svg></div><div class="petal" style="left:66%;animation-duration:12s;animation-delay:-14s;--dx:74px;width:15px;height:14px"><svg style="animation-duration:3s"><use href="#petal"/></svg></div><div class="petal" style="left:19%;animation-duration:19s;animation-delay:-10s;--dx:-29px;width:20px;height:17px"><svg style="animation-duration:4s"><use href="#petal"/></svg></div><div class="petal" style="left:72%;animation-duration:17s;animation-delay:-6s;--dx:8px;width:15px;height:12px"><svg style="animation-duration:2s"><use href="#petal"/></svg></div><div class="petal" style="left:25%;animation-duration:15s;animation-delay:-2s;--dx:45px;width:20px;height:15px"><svg style="animation-duration:3s"><use href="#petal"/></svg></div></div><div class="wrap">
+  <div class="top">
+    <h1><svg class="kasa" aria-hidden="true"><use href="#kasa"/></svg><span style="color:var(--navy)">Русско-японская <span>война</span></span><svg class="kasa k2" aria-hidden="true"><use href="#kasa2"/></svg></h1>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div class="score" aria-live="polite"><div><b id="sc">0</b> <small id="scof">из 0 очков</small></div><div class="bar"><i id="scbar"></i></div></div>
+      <img class="lk" src="assets/lockup.png" alt="История и котики">
+    </div>
+  </div>
+
+  <div class="mapcard">
+    <div class="maphead"><h2>1904–1905: выбери точку на карте</h2><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><p id="hintT">Начни с КВЖД: там всё началось</p><button class="btn b-or" id="rulesBtn" style="min-height:40px;font-size:19px;padding:0 18px">Правила</button></div></div><div class="tip" id="tip" hidden></div>
+    <div class="mscroll"><svg class="map" id="map" viewBox="0 0 1000 964" role="group" aria-label="Карта Русско-японской войны 1904–1905">
+      <defs>
+        <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="8" height="8" fill="#7f9de3"/><rect width="3" height="8" fill="#4f72cf"/></pattern>
+        <pattern id="hjp" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="8" height="8" fill="#f8c99e"/><rect width="3" height="8" fill="#f0861f"/></pattern>
+        <pattern id="hru" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="8" height="8" fill="#c9d5f1"/><rect width="3" height="8" fill="#1f3c8f"/></pattern>
+        <pattern id="hok" width="150" height="78" patternUnits="userSpaceOnUse">
+ <rect width="150" height="78" fill="#dfe8f7"/>
+ <g fill="none" stroke-linecap="round">
+  <path d="M-4 60 C20 58 34 40 52 30 C68 21 86 22 92 34 C97 44 88 52 80 47 C74 43 78 35 85 37" stroke="#9fb4e2" stroke-width="3"/>
+  <path d="M-4 68 C24 66 40 50 58 40 C70 34 80 36 84 42" stroke="#c3d1ee" stroke-width="2.5"/>
+  <path d="M71 70 C95 68 110 52 126 44 C140 37 152 41 154 48" stroke="#c3d1ee" stroke-width="2.5"/>
+  <path d="M71 78 C96 76 112 62 128 56" stroke="#d2ddf2" stroke-width="2"/>
+ </g>
+ <g fill="#fff"><circle cx="54" cy="28" r="2.6"/><circle cx="62" cy="23" r="2.2"/><circle cx="71" cy="21" r="2"/><circle cx="80" cy="22" r="1.8"/><circle cx="47" cy="33" r="2"/></g>
+</pattern>
+        <marker id="ah-or" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0861f"/></marker>
+        <marker id="ah-nv" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f3c8f"/></marker>
+      </defs>
+      <rect width="1000" height="964" fill="url(#hok)"/>
+      <g transform="translate(808 808) scale(.7)" pointer-events="none">
+ <path d="M278 222 L278 150 C268 92 226 46 168 30 C118 16 70 30 46 64 C28 90 34 122 58 134 C80 145 104 132 104 112 C104 96 90 88 78 94 C94 78 122 78 140 96 C160 116 158 150 140 178 C126 200 112 212 96 222 Z" fill="#1f3c8f"/>
+ <path d="M278 160 C262 104 222 62 170 48 C128 37 88 46 64 70" fill="none" stroke="#7f9de3" stroke-width="5" stroke-linecap="round"/>
+ <path d="M278 182 C258 128 222 92 182 80 C160 74 146 76 136 84" fill="none" stroke="#c9d5f1" stroke-width="4" stroke-linecap="round"/>
+ <path d="M240 222 C232 186 214 158 190 140" fill="none" stroke="#7f9de3" stroke-width="4" stroke-linecap="round"/>
+ <g fill="#fff">
+  <path d="M46 64 q-10 -6 -14 -16 q10 2 16 8z"/><path d="M58 50 q-6 -10 -6 -20 q8 6 12 14z"/><path d="M76 38 q-2 -11 2 -20 q6 8 6 17z"/><path d="M96 30 q2 -11 8 -18 q3 9 0 18z"/><path d="M118 25 q5 -10 12 -15 q0 10 -5 17z"/><path d="M140 24 q7 -8 15 -11 q-2 9 -8 15z"/><path d="M162 27 q8 -6 17 -7 q-4 8 -11 12z"/>
+  <circle cx="30" cy="40" r="3"/><circle cx="44" cy="26" r="2.6"/><circle cx="64" cy="14" r="2.4"/><circle cx="88" cy="8" r="2.2"/><circle cx="114" cy="6" r="2"/><circle cx="20" cy="58" r="2.4"/>
+ </g>
+ <path d="M78 94 C90 86 104 92 104 106" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+ <path d="M0 222 C30 200 52 194 72 198 C86 201 90 212 84 222 Z" fill="#7f9de3"/>
+ <g fill="#fff"><circle cx="58" cy="196" r="3"/><circle cx="70" cy="194" r="2.5"/></g>
+</g>
+      <path d="M211.6 1025.6L213.5 1025.2L215.1 1030.5L211.1 1027.2L211.6 1025.6ZM222.7 1017.9L222.7 1020.4L222.4 1022.4L221.5 1022.1L220.4 1018.6L221.1 1017.7L222.7 1017.9ZM208.7 1009.5L213.3 1009.7L218.8 1012.8L220.1 1014.4L218.7 1018.2L214.8 1015.7L210.5 1015.2L209.0 1013.0L208.7 1009.5ZM184.7 939.5L184.2 937.3L188.3 937.7L192.4 939.5L193.3 942.2L196.0 944.7L203.5 948.3L205.3 951.0L202.6 952.2L194.2 948.5L188.3 944.4L184.7 939.5ZM63.8 164.6L70.9 167.7L76.6 168.7L95.2 154.3L105.0 149.2L112.2 148.5L117.7 147.0L121.3 144.7L123.4 140.8L124.1 135.5L122.6 132.2L119.1 131.1L118.2 130.0L121.2 126.6L122.0 123.2L124.0 120.0L127.3 117.1L129.1 113.8L129.4 110.1L137.0 99.5L137.3 96.4L144.1 85.8L147.3 78.1L152.8 72.8L161.6 67.4L167.2 61.9L169.4 56.6L169.1 51.8L166.6 47.8L166.1 43.6L167.7 39.3L166.4 36.2L161.9 34.1L156.8 33.5L150.7 34.6L147.3 33.3L146.6 29.6L148.2 26.6L152.2 24.3L158.8 18.8L167.9 9.9L176.9 5.0L190.5 3.6L212.6 -2.3L220.6 -3.7L222.0 -2.7L233.7 -2.9L246.9 -6.3L251.9 -6.8L255.7 -5.7L260.0 -5.5L261.6 -6.3L279.1 1.8L281.3 1.3L289.2 7.4L294.8 8.2L300.4 11.5L302.7 11.8L303.4 9.9L305.5 8.8L308.8 8.5L324.1 15.3L325.7 14.8L327.4 15.5L328.8 17.2L328.4 20.3L330.0 22.1L334.6 22.9L336.8 26.0L340.3 28.7L340.7 30.7L339.3 34.3L340.2 35.9L343.8 37.1L345.0 38.2L346.4 41.4L349.7 45.1L349.1 46.3L351.1 48.3L351.5 53.3L353.4 55.3L355.2 64.0L359.8 70.2L361.3 73.7L360.9 77.7L361.6 79.6L363.7 80.6L364.7 82.2L364.6 84.7L366.1 87.9L365.6 90.5L367.4 94.2L368.5 99.8L380.8 116.9L382.1 120.6L382.1 123.7L380.8 127.9L382.0 129.0L381.9 132.4L383.8 134.7L390.0 138.5L387.5 144.5L386.9 148.7L387.1 153.0L388.7 156.2L393.3 159.9L393.9 161.9L403.3 166.3L410.9 166.7L425.9 164.9L428.0 165.9L428.7 167.4L428.1 169.5L429.6 170.8L436.1 172.8L437.6 174.7L439.4 175.3L443.4 174.5L445.5 175.6L447.9 174.1L451.6 174.1L452.7 176.9L454.6 178.5L457.1 178.9L461.1 182.4L469.0 192.2L474.1 195.7L479.2 196.8L485.6 197.1L487.7 200.8L485.9 204.9L485.6 208.3L487.0 209.5L489.0 213.4L491.9 215.7L493.7 219.6L493.1 223.3L490.7 228.9L491.4 233.6L495.1 237.4L497.3 241.2L498.7 247.0L500.1 247.8L503.9 247.5L510.3 246.2L515.0 246.4L518.0 248.2L525.3 248.3L544.5 246.1L547.6 246.8L550.4 244.4L552.8 239.2L555.0 236.7L557.1 237.0L560.5 235.3L565.1 231.6L569.2 229.8L579.7 230.2L583.0 228.6L586.2 225.4L591.7 222.5L606.3 218.2L611.5 219.0L615.0 220.4L618.2 223.3L618.7 225.2L618.3 227.7L615.1 233.4L621.0 246.8L619.3 250.7L616.0 255.1L612.4 258.4L606.1 259.8L602.2 264.7L603.4 272.3L601.1 274.8L599.1 279.9L597.5 290.3L592.4 299.5L593.6 305.3L592.3 310.5L587.1 315.1L587.4 318.2L585.5 323.2L581.1 326.5L579.0 334.0L579.5 336.4L578.6 338.3L573.2 341.0L570.5 343.2L568.2 350.7L567.6 355.1L568.2 358.9L562.5 363.4L531.6 354.0L529.4 352.7L527.5 350.4L525.7 351.4L523.9 354.1L521.1 355.7L518.7 361.0L514.4 365.3L507.3 368.1L502.7 368.6L499.4 371.3L499.0 373.3L502.0 379.4L508.2 405.0L506.8 407.9L505.6 420.9L505.9 429.5L507.9 431.1L508.4 435.0L505.7 445.3L502.8 449.8L502.2 455.7L498.1 457.9L493.6 457.6L486.4 459.6L483.6 461.0L481.4 463.3L481.9 465.1L484.6 465.5L486.3 467.8L486.6 470.2L484.8 471.6L483.9 470.1L482.2 469.6L477.2 465.1L475.7 462.5L475.5 456.1L472.6 455.0L471.8 453.3L470.4 452.6L468.4 453.0L464.5 451.5L463.3 453.0L460.6 461.2L458.0 475.4L454.9 475.9L453.8 477.8L452.4 478.1L449.1 475.9L447.3 475.8L445.6 476.9L442.5 481.3L441.8 485.4L433.0 493.2L427.4 493.0L417.0 494.4L413.1 493.7L404.7 495.4L404.3 499.2L405.0 500.7L409.1 507.9L411.5 509.8L412.6 511.9L412.7 513.8L408.0 521.5L404.9 520.2L403.6 518.7L400.6 518.2L393.2 519.1L376.8 515.2L375.4 514.1L375.2 511.9L371.2 506.0L367.8 504.4L364.1 507.1L362.0 507.1L358.1 510.5L354.5 522.7L352.0 524.3L346.9 532.3L343.3 534.9L338.3 542.4L330.0 544.1L327.3 547.8L325.6 547.8L319.9 553.0L316.6 553.7L308.8 557.9L307.3 558.9L306.4 561.5L302.9 561.7L297.1 567.8L289.7 573.8L286.7 577.1L285.9 581.5L285.5 581.1L282.8 585.0L277.6 588.6L266.5 589.4L263.0 586.8L260.7 590.9L253.2 591.9L249.3 595.2L243.0 595.8L240.7 598.2L236.7 599.0L223.5 607.3L222.6 601.2L187.1 605.5L186.3 608.3L187.1 605.4L186.1 601.4L190.5 598.1L194.1 597.3L192.7 592.3L194.1 588.4L203.3 583.8L205.5 579.6L209.1 575.8L215.8 566.1L218.5 558.2L215.5 555.5L214.2 551.8L205.1 545.1L204.3 539.4L203.5 539.6L201.0 545.0L196.8 545.0L194.7 543.5L183.1 542.6L180.2 545.1L174.9 552.0L172.3 553.5L170.1 556.1L160.7 571.6L157.1 572.8L140.3 582.2L132.0 585.9L125.5 592.4L121.3 600.7L120.1 607.4L114.2 615.4L112.1 617.2L104.9 618.1L100.9 617.4L90.3 622.1L85.4 616.6L81.9 615.2L76.4 616.8L73.7 619.3L68.2 631.5L66.3 638.5L66.4 641.3L69.5 650.1L73.1 654.9L81.1 660.5L98.2 664.3L102.1 663.0L106.4 663.0L111.0 666.6L113.7 672.6L114.1 678.2L115.7 681.4L112.6 684.1L111.4 690.4L111.4 697.5L112.8 699.8L116.5 703.1L122.2 705.9L127.5 706.5L137.4 705.2L141.5 700.9L141.4 696.7L150.2 690.4L155.2 684.8L153.5 682.4L169.4 675.7L179.0 680.4L184.5 685.8L189.9 686.8L198.1 691.9L208.5 692.6L211.5 688.9L213.2 689.2L215.1 692.1L220.6 694.3L229.1 693.3L231.2 694.4L228.1 698.1L228.6 704.0L224.1 708.9L226.5 711.8L226.4 714.2L220.7 719.2L217.5 718.4L216.3 715.0L214.9 713.7L207.5 713.6L199.0 719.0L190.7 723.3L182.0 726.6L179.1 728.8L177.0 729.4L173.6 727.7L171.3 727.9L170.9 728.9L173.7 731.9L174.0 736.0L172.5 736.8L170.2 735.5L168.1 737.4L167.2 740.5L167.2 748.0L165.8 749.6L161.9 750.5L157.9 752.9L155.8 750.5L155.8 745.4L151.0 746.5L148.2 750.2L151.0 754.5L153.7 755.0L154.4 756.0L147.0 761.3L144.5 766.6L140.8 770.7L136.2 773.1L129.9 783.2L126.8 785.6L124.3 793.8L119.9 798.2L118.3 805.2L119.4 809.6L124.2 809.5L126.6 811.1L131.7 816.9L137.8 820.5L143.9 822.7L153.8 830.2L161.2 854.4L161.5 857.8L165.1 864.2L173.2 884.8L174.1 892.3L172.6 895.7L172.7 900.2L177.0 904.3L188.4 910.4L190.4 912.8L190.4 919.9L191.9 922.3L199.2 926.7L204.3 933.3L205.4 941.8L202.0 941.9L199.3 941.4L188.8 935.1L186.0 934.9L182.1 935.8L176.6 934.6L170.7 927.5L166.5 925.4L161.9 924.3L151.1 930.4L148.4 930.0L146.3 931.7L151.4 933.0L161.2 928.1L168.2 929.7L170.5 936.7L175.4 939.8L179.2 941.1L184.0 945.0L188.8 951.3L198.8 958.4L202.8 965.2L205.7 975.9L202.2 978.0L194.5 979.2L191.0 981.4L187.4 985.3L177.4 991.5L174.1 998.7L171.7 1000.3L165.4 998.8L159.6 998.9L151.5 1005.2L153.6 1004.3L156.5 1005.0L161.1 1002.6L165.5 1010.0L174.4 1008.8L182.6 1002.6L185.7 1002.5L188.4 1003.5L191.3 1005.9L199.3 1016.6L203.6 1017.8L207.9 1020.3L212.3 1021.4L206.7 1025.3L199.2 1033.8L193.8 1038.1L199.7 1037.0L204.0 1032.9L206.1 1031.9L207.8 1032.8L208.6 1037.9L207.3 1050.5L203.5 1050.5L202.9 1049.3L200.6 1048.0L198.5 1048.9L194.7 1048.9L193.4 1050.5L-64.5 1050.5L-64.5 148.9L-52.2 143.2L-46.2 138.7L-41.3 136.4L-38.8 135.7L-30.5 137.1L-26.7 136.9L-16.0 141.6L-7.3 149.8L-2.3 152.1L7.0 152.7L20.5 147.1L23.2 147.2L34.0 151.0L38.1 155.2L49.1 160.9L56.3 163.9L63.8 164.6Z" fill="#ecebe3" stroke="#fff" stroke-width="1.5"/>
+      <path d="M346.5 876.2L344.0 871.9L345.2 869.5L349.6 865.5L361.1 861.7L363.2 861.5L367.7 863.1L368.8 866.3L366.9 870.7L361.6 873.7L357.5 875.2L349.3 875.8L347.8 876.8L346.5 876.2ZM361.3 824.9L363.0 827.2L363.5 829.2L361.0 828.8L359.6 826.9L359.7 825.1L361.3 824.9ZM342.6 822.8L346.7 817.7L349.8 818.4L351.0 820.5L349.5 823.6L346.2 826.0L344.2 826.7L342.2 824.8L342.6 822.8ZM340.4 805.8L338.9 804.4L341.2 802.4L344.2 806.1L343.8 811.4L342.4 811.1L340.4 805.8ZM352.2 733.9L351.7 736.7L349.6 734.9L349.0 728.7L351.2 730.5L352.2 733.9ZM350.7 678.3L351.9 676.2L354.6 677.9L355.5 679.9L355.3 685.7L352.4 684.8L350.7 678.3ZM304.3 598.7L303.4 601.8L301.5 603.1L301.5 600.8L302.9 598.9L304.3 598.7ZM396.4 816.8L394.8 814.7L396.4 812.5L396.8 815.4L396.4 816.8ZM399.2 810.2L397.8 804.1L400.5 802.2L402.1 803.4L404.4 804.0L405.4 807.1L405.0 811.3L402.7 811.6L401.4 808.9L399.2 810.2ZM424.7 798.3L426.5 798.1L427.2 807.4L424.0 810.1L420.0 806.5L419.1 804.6L424.7 798.3ZM437.2 682.5L446.3 700.0L449.0 709.3L449.2 715.1L450.8 723.1L449.5 727.6L449.8 734.9L448.2 741.3L448.6 753.0L449.2 754.5L450.3 755.0L451.9 753.6L454.0 753.1L453.7 757.5L451.1 768.8L449.0 777.1L446.1 784.2L442.4 790.8L438.0 793.3L434.8 794.3L428.9 794.6L423.9 793.5L419.8 794.3L418.0 795.7L416.7 798.0L417.7 801.6L417.5 804.3L412.1 802.5L408.1 802.4L406.3 801.6L404.4 797.7L402.4 797.9L399.1 800.2L394.0 800.6L392.2 801.9L391.6 803.5L392.3 805.5L394.9 808.1L394.1 810.8L391.4 812.2L387.8 805.6L386.3 805.5L384.0 806.4L383.5 809.8L386.4 815.0L383.9 818.1L383.3 820.4L381.4 822.0L376.6 818.4L377.2 815.9L379.3 813.4L379.7 810.8L379.0 809.3L371.9 815.8L367.6 823.0L365.4 822.5L364.4 820.6L363.1 819.9L358.4 824.6L357.5 828.3L355.9 828.5L355.1 826.9L355.1 823.5L354.3 820.7L349.5 816.5L347.3 812.9L348.4 810.8L352.4 812.0L355.6 811.8L353.9 809.2L356.1 808.3L357.9 806.3L356.3 805.8L354.1 806.9L352.3 806.4L351.6 801.6L349.3 796.7L348.1 792.0L350.3 789.3L354.6 776.9L357.5 775.5L358.6 773.9L354.4 772.4L354.5 770.6L361.8 765.3L363.0 760.9L359.6 758.7L361.1 754.7L356.1 748.1L356.7 745.0L356.3 734.6L354.5 725.1L351.2 727.0L344.5 725.3L343.9 721.8L345.7 717.5L350.1 713.7L352.5 713.2L354.4 711.6L357.4 711.1L360.9 713.6L364.0 714.1L365.8 718.6L366.8 719.5L367.0 717.8L369.6 715.9L370.2 714.5L369.7 713.7L366.8 712.9L362.7 703.5L364.2 699.1L359.7 692.4L359.9 688.0L357.4 683.5L356.9 680.8L357.4 679.6L358.8 679.1L358.8 677.6L357.2 677.3L350.7 673.8L345.3 675.9L343.9 678.7L342.5 679.6L340.3 674.1L336.8 674.0L331.3 669.1L328.8 670.1L328.2 672.0L325.2 676.5L320.9 680.2L318.0 680.5L318.3 679.4L316.5 675.3L309.8 673.6L306.1 671.4L314.4 666.0L313.1 664.9L311.8 664.4L306.3 665.1L303.5 663.6L299.3 664.1L296.5 662.9L302.5 658.4L302.6 653.6L305.6 647.6L308.6 644.3L316.4 639.6L324.3 638.7L322.2 636.9L320.1 636.1L316.0 636.2L311.9 633.5L311.5 630.6L319.6 612.6L318.1 602.2L312.2 599.8L309.7 599.4L299.2 592.1L298.0 592.9L297.8 596.7L294.8 598.4L293.7 593.9L292.1 590.8L285.4 585.7L286.7 577.1L289.7 573.8L297.1 567.8L299.1 565.0L302.9 561.7L306.4 561.5L307.3 558.9L308.8 557.9L316.6 553.7L319.9 553.0L325.6 547.8L327.3 547.8L330.0 544.1L338.3 542.4L340.9 539.4L343.3 534.9L346.9 532.3L352.0 524.3L353.3 523.0L354.5 522.7L358.1 510.5L362.0 507.1L364.1 507.1L367.8 504.4L371.2 506.0L375.2 511.9L375.4 514.1L376.8 515.2L384.6 517.2L387.7 517.3L389.4 518.5L393.2 519.1L400.6 518.2L403.6 518.7L404.9 520.2L408.0 521.5L412.7 513.8L412.6 511.9L411.5 509.8L409.1 507.9L405.0 500.7L404.3 499.2L404.7 495.4L413.1 493.7L417.0 494.4L427.4 493.0L433.0 493.2L441.8 485.4L442.5 481.3L445.6 476.9L447.3 475.8L449.1 475.9L452.4 478.1L453.8 477.8L454.9 475.9L458.0 475.4L458.7 474.2L460.6 461.2L463.3 453.0L464.5 451.5L465.9 451.6L468.4 453.0L470.4 452.6L471.8 453.3L472.6 455.0L475.5 456.1L475.7 462.5L479.3 467.4L482.2 469.6L483.9 470.1L489.9 481.7L488.3 482.9L482.5 481.7L477.9 485.6L475.4 486.9L473.5 490.6L469.9 492.9L467.9 495.2L463.8 503.3L459.9 507.4L457.6 512.4L457.5 516.8L459.9 521.2L460.2 525.1L458.4 532.9L459.5 541.2L458.3 544.4L446.5 550.2L443.4 553.0L439.0 560.3L433.7 563.1L430.4 566.1L425.9 567.9L422.9 573.1L419.8 576.0L415.9 577.8L413.0 580.1L406.6 580.2L402.1 581.8L399.0 586.2L389.3 591.2L387.9 594.9L388.6 605.0L387.8 608.7L385.7 607.7L384.6 608.9L383.3 612.2L383.8 616.0L389.7 618.8L393.5 619.6L396.3 621.5L402.3 629.5L411.3 636.1L413.8 638.9L415.3 641.4L423.2 660.9L430.7 673.4L437.2 682.5ZM496.9 687.8L497.9 688.9L497.3 691.1L495.8 692.4L494.1 691.1L493.8 689.7L494.8 688.6L496.9 687.8Z" fill="#efe5d6" stroke="#fff" stroke-width="1.5"/>
+      <path d="M913.7 402.9L922.6 403.6L934.9 410.2L938.6 411.1L945.1 410.6L962.7 393.5L963.6 393.8L963.0 398.0L955.7 413.7L954.9 418.2L956.2 422.7L958.5 426.4L962.7 438.3L967.3 439.3L973.3 434.6L978.5 434.7L971.7 438.8L967.9 443.8L962.8 443.8L955.7 447.6L952.6 450.1L949.1 451.4L945.4 451.7L939.7 453.7L935.9 453.9L929.1 452.1L925.7 452.6L918.4 456.6L911.7 462.4L905.9 468.9L901.0 476.7L899.0 480.8L897.2 491.2L894.7 494.9L890.7 493.9L884.0 489.7L871.3 483.6L850.0 469.7L835.7 471.1L822.1 480.0L813.2 470.7L810.2 470.1L805.8 470.6L802.7 473.7L801.6 475.9L800.5 480.3L800.9 482.1L803.8 486.1L807.4 489.1L808.9 489.7L814.0 489.8L827.5 503.3L825.2 505.3L822.6 506.2L816.7 505.3L811.6 502.8L806.1 509.1L802.7 515.7L799.0 518.4L795.1 519.9L793.1 519.4L791.5 517.7L790.2 513.2L791.0 508.0L793.0 503.4L793.8 498.6L792.2 491.9L787.0 486.6L785.0 482.8L784.5 478.1L785.8 469.6L786.8 466.7L794.0 463.1L800.9 457.3L804.3 453.4L806.0 449.3L803.1 444.1L802.5 441.1L803.0 438.3L806.0 436.8L809.1 437.9L815.5 442.1L827.0 443.6L832.1 442.8L834.7 439.3L835.8 434.9L835.4 423.6L837.0 419.0L842.0 411.5L843.4 407.2L843.9 396.6L847.1 387.1L847.8 376.9L845.8 367.2L841.4 357.9L841.8 353.5L844.1 347.2L849.3 345.6L852.8 342.5L868.2 359.2L877.5 372.5L889.5 384.8L896.3 390.8L903.7 396.0L908.2 398.4L911.6 402.3L913.7 402.9ZM837.2 520.7L835.5 534.0L836.4 550.2L837.5 555.1L840.0 558.6L843.4 561.1L848.3 569.0L854.5 590.7L854.1 606.5L851.9 615.6L851.6 620.2L849.8 621.2L847.6 624.3L843.9 626.1L842.7 630.9L840.3 635.4L839.0 646.8L837.7 650.9L834.5 652.0L830.7 651.9L826.1 653.8L821.3 662.0L820.3 666.2L820.3 670.7L822.7 681.6L823.8 691.6L822.6 706.9L821.6 711.8L815.9 718.5L813.9 723.5L810.5 733.4L810.3 738.6L808.8 745.3L810.4 752.7L814.8 762.0L818.5 767.3L811.0 770.0L805.1 776.5L803.7 781.6L803.8 787.1L801.8 790.9L792.2 797.0L787.8 803.1L785.3 802.4L783.8 800.6L785.2 798.2L784.9 795.6L785.6 788.6L784.7 785.8L787.3 783.7L788.5 780.3L793.1 775.3L793.5 773.3L790.0 769.7L785.0 770.1L783.5 772.2L782.8 777.2L779.1 780.9L779.5 784.8L780.7 786.8L782.1 787.8L779.9 792.2L778.6 792.5L776.3 788.1L773.4 785.7L769.8 785.7L766.2 786.6L763.3 789.6L762.3 792.0L761.8 794.5L762.0 800.6L760.8 805.7L758.6 810.1L754.8 814.8L752.8 815.2L750.4 811.7L751.8 804.1L751.7 799.8L754.9 797.6L752.2 794.5L749.0 793.3L744.5 794.9L742.2 799.3L737.0 805.3L734.0 810.3L731.9 816.2L725.2 814.3L711.1 813.3L703.8 814.5L695.6 816.8L696.0 815.1L702.9 811.6L702.4 808.6L694.6 808.9L693.7 806.8L692.3 805.8L691.5 806.8L691.7 810.8L690.7 811.3L689.4 810.3L689.9 807.1L688.8 799.6L690.2 797.2L688.8 796.1L687.2 796.5L683.6 799.4L679.9 807.8L678.5 812.6L681.2 816.5L689.6 823.3L689.8 825.6L688.8 828.0L686.9 829.1L678.8 830.9L672.0 834.4L658.6 861.2L651.4 864.4L643.7 861.5L640.2 854.2L634.7 846.5L633.2 841.8L633.4 834.2L632.3 829.6L639.0 824.0L642.4 818.4L642.5 815.3L640.5 813.7L635.4 813.8L630.4 814.7L626.8 813.4L620.7 808.9L615.7 808.6L604.7 811.1L595.8 819.2L592.8 820.6L586.4 821.0L578.8 823.3L571.3 827.2L569.1 829.0L565.1 827.8L557.2 831.0L553.4 831.4L549.5 829.7L545.9 826.8L542.4 828.0L539.9 832.2L536.9 849.1L523.9 839.8L515.3 841.3L507.5 844.4L502.3 841.2L497.3 843.1L496.4 830.7L496.9 829.1L500.1 825.1L504.3 824.4L508.5 825.1L511.4 824.2L519.6 815.4L527.6 810.6L534.4 803.1L540.6 797.7L552.3 785.4L554.8 780.5L556.3 779.2L562.0 776.5L569.6 774.4L573.2 774.6L576.6 778.8L580.5 777.1L584.4 776.5L588.4 777.2L596.2 776.7L603.7 775.3L611.5 771.4L625.2 769.9L634.7 766.3L637.6 767.3L637.7 770.1L636.6 773.0L637.7 774.8L639.6 775.9L651.0 776.8L658.2 772.4L661.8 769.1L664.3 765.4L662.0 760.8L661.5 755.7L663.5 750.2L666.3 745.6L672.9 739.6L683.8 723.1L685.5 714.0L684.5 703.3L688.5 695.3L700.0 690.3L703.9 689.2L704.4 692.9L698.5 699.6L691.1 704.4L690.3 706.8L693.4 710.7L694.2 713.6L694.1 719.0L697.5 721.7L701.5 722.6L704.6 721.8L710.1 714.0L723.0 709.1L729.4 705.3L732.8 704.3L736.1 702.4L746.2 691.4L750.7 683.1L752.2 678.3L754.3 675.3L766.1 668.1L771.0 662.3L774.9 646.7L776.7 642.5L782.2 634.3L783.9 630.2L787.5 615.1L791.5 607.2L792.4 597.9L792.1 592.5L790.2 587.9L788.6 586.6L784.2 586.9L782.0 585.1L782.4 583.5L784.7 583.2L786.3 582.3L787.3 580.7L789.4 575.7L790.7 570.4L790.8 568.0L787.9 558.5L787.9 555.7L789.3 552.4L791.3 549.9L796.8 548.1L799.4 545.0L801.4 538.0L800.5 531.3L801.5 529.4L802.7 528.3L804.6 529.1L808.6 529.1L810.5 529.7L812.3 542.9L813.0 544.4L814.5 545.6L816.1 545.4L817.6 543.7L818.5 541.3L820.5 540.8L826.4 543.4L828.5 541.6L829.8 538.8L831.1 533.8L830.5 529.3L829.0 527.7L824.8 529.9L816.1 532.2L816.2 527.3L819.1 517.5L820.5 516.3L824.2 517.6L831.2 522.9L837.2 520.7ZM827.3 357.9L826.9 355.7L828.9 353.9L830.7 354.5L833.2 358.1L832.1 359.4L829.9 359.7L827.3 357.9ZM822.0 348.8L821.7 344.4L824.5 345.1L824.9 350.2L823.7 353.0L822.0 348.8ZM783.1 882.1L783.1 880.1L784.2 879.9L786.3 881.4L784.6 883.5L783.1 882.1ZM772.1 491.2L771.4 487.9L772.0 486.2L776.0 484.6L774.4 490.6L772.9 491.5L772.1 491.2ZM770.7 812.2L769.9 810.8L770.0 808.4L771.9 808.4L772.8 810.6L772.4 812.6L770.7 812.2ZM733.1 675.9L734.9 674.8L736.2 669.8L736.2 668.9L733.8 668.7L733.9 665.1L735.7 661.5L742.0 654.8L742.2 657.2L740.4 665.2L744.3 665.6L741.8 672.6L736.9 676.2L733.1 675.9ZM620.3 833.1L618.8 831.4L618.3 829.4L621.2 826.1L623.7 821.6L627.7 818.4L629.1 818.5L626.0 824.8L626.8 829.6L623.3 833.3L620.3 833.1ZM617.3 832.3L617.3 840.2L619.1 845.3L618.6 848.7L620.7 849.9L614.5 853.9L608.9 859.1L604.6 866.4L602.7 874.8L595.5 866.1L592.1 864.1L586.6 863.1L584.9 863.3L573.7 869.9L569.2 881.9L567.8 884.3L565.0 886.2L563.8 892.4L560.3 896.2L558.2 896.3L554.6 895.2L553.0 895.8L555.2 889.7L548.2 889.1L548.2 885.2L546.1 882.9L547.6 880.0L548.8 872.8L546.7 872.3L545.3 871.1L545.5 866.8L541.3 867.4L535.1 870.7L533.3 870.7L536.0 868.4L541.6 865.2L553.0 855.6L557.6 842.5L562.5 838.0L564.2 838.3L566.2 842.2L568.9 845.3L575.8 843.1L579.8 843.3L583.3 841.3L584.8 839.1L585.2 836.3L584.0 831.5L587.3 831.8L591.2 828.8L595.1 827.0L599.2 826.6L603.8 828.2L612.8 832.8L617.3 832.3ZM607.0 821.7L604.9 823.7L604.4 821.8L602.9 820.5L602.7 819.6L607.3 818.9L608.8 819.4L607.5 822.0L607.0 821.7ZM572.2 747.5L570.6 745.2L571.2 742.5L574.1 740.5L576.8 744.6L576.4 746.5L575.0 748.1L572.2 747.5ZM547.1 838.3L549.1 835.0L549.8 834.6L550.9 837.1L549.9 838.9L547.1 838.3ZM546.1 845.4L546.6 845.9L543.9 848.7L539.0 847.6L539.0 844.4L540.9 844.5L542.4 846.1L546.1 845.4ZM511.8 860.7L518.8 857.2L520.8 857.8L522.4 859.4L523.3 861.5L522.9 863.7L517.3 873.6L523.1 874.6L528.9 874.5L527.5 877.7L527.4 880.4L530.7 883.5L529.4 886.6L532.5 889.0L532.3 890.6L523.6 903.2L521.2 908.7L514.9 934.0L515.3 938.5L514.9 943.2L510.9 954.8L508.0 954.5L504.5 953.2L502.3 953.4L501.2 956.0L503.1 961.2L496.9 967.5L489.9 971.7L489.8 969.7L492.2 965.6L493.3 960.6L492.7 955.7L490.6 949.5L490.5 947.3L492.9 946.1L493.4 945.3L493.5 943.2L492.8 941.6L488.8 941.1L485.7 947.9L484.8 952.3L485.1 954.8L488.5 960.7L486.8 964.5L474.2 959.6L472.5 954.6L477.2 952.8L478.2 946.2L476.4 942.1L473.8 938.9L474.6 935.5L474.0 925.0L474.7 923.9L478.0 922.7L480.5 919.4L485.8 909.2L488.4 902.1L485.9 901.7L483.9 900.4L486.1 897.0L485.4 892.8L482.0 887.6L480.0 881.5L475.4 877.8L471.8 881.0L473.3 885.0L473.4 892.0L474.9 892.1L476.8 891.3L478.3 891.9L479.3 896.1L478.7 898.5L477.4 899.6L475.6 899.5L472.6 896.4L469.5 895.4L466.2 897.6L463.0 901.9L460.3 904.1L462.1 897.4L457.7 890.9L456.8 885.7L457.4 882.9L460.6 886.2L462.3 890.2L464.6 891.9L467.5 892.0L464.5 884.5L454.2 875.3L455.2 870.6L456.8 869.7L462.7 871.6L463.2 869.2L462.1 866.5L465.2 864.6L470.0 862.9L473.2 859.6L476.7 859.6L479.6 858.0L483.4 849.3L490.8 845.3L494.8 845.7L498.5 847.7L501.9 856.3L505.7 859.4L511.8 860.7ZM495.8 996.4L498.0 990.8L498.3 986.6L500.3 981.4L502.0 979.8L502.7 981.4L501.9 987.8L499.8 992.7L498.7 998.5L495.9 999.0L495.8 996.4ZM482.1 1004.3L480.3 998.9L483.7 995.5L489.4 999.8L487.8 1004.3L484.1 1005.2L482.1 1004.3ZM476.0 910.2L475.5 908.9L479.6 906.1L482.6 906.5L480.0 910.5L477.2 910.7L476.0 910.2ZM467.5 919.0L466.4 918.4L468.3 916.2L468.3 915.3L467.0 913.9L468.4 908.6L468.1 906.3L473.2 905.4L474.1 907.6L474.2 914.1L470.4 919.0L467.8 920.5L467.5 919.0ZM457.3 853.4L458.1 849.6L458.7 848.3L460.5 849.6L461.2 853.0L458.9 854.8L457.3 853.4ZM458.3 941.2L460.9 938.2L461.1 940.1L457.6 944.6L458.3 941.2ZM447.4 877.9L450.4 871.1L453.9 869.8L451.9 873.1L451.3 875.9L449.1 877.9L447.4 877.9ZM447.3 828.8L444.1 826.0L446.1 819.5L446.0 815.7L450.1 812.3L451.0 813.9L450.9 818.7L447.7 824.0L448.0 826.7L447.3 828.8ZM441.5 835.8L442.4 828.2L446.3 829.7L446.3 832.1L444.5 836.7L442.4 838.5L441.5 835.8ZM437.2 892.9L435.4 887.6L436.6 886.9L439.0 879.8L440.4 885.3L441.4 885.8L440.4 887.8L439.0 888.6L438.0 892.4L437.2 892.9ZM425.9 896.0L429.3 895.2L430.3 895.8L432.1 900.6L428.7 901.2L427.4 903.5L424.4 901.6L424.2 900.2L424.7 894.9L425.9 896.0ZM1048.6 361.6L1045.6 365.0L1041.4 366.5L1037.3 365.6L1036.2 367.1L1035.8 369.5L1034.3 371.7L1026.2 378.6L1022.8 384.0L1019.3 385.0L1012.8 390.5L1014.0 385.7L1015.3 383.5L1020.7 379.3L1021.1 374.7L1024.1 370.9L1030.0 367.0L1034.1 361.9L1037.3 360.6L1040.9 356.4L1044.6 354.8L1044.3 351.6L1045.9 348.0L1047.2 348.2L1050.2 353.3L1052.5 353.4L1058.8 352.4L1064.5 347.0L1064.5 352.5L1056.8 355.2L1048.6 361.6ZM1003.5 419.3L1003.9 416.2L1010.5 414.1L1012.4 415.4L1012.8 416.6L1006.9 419.1L1005.9 420.3L1003.5 419.3ZM1000.5 391.8L998.0 391.7L993.4 395.8L989.5 396.4L987.5 397.3L981.1 403.5L980.2 405.9L976.4 410.6L970.6 414.8L969.5 422.6L965.8 419.4L965.3 416.3L966.5 413.6L973.1 408.0L975.8 405.0L976.6 402.4L979.2 399.7L980.3 397.3L981.9 396.2L987.5 386.3L990.5 386.4L995.4 389.6L1002.1 388.9L1000.5 391.8ZM992.7 424.1L993.9 423.1L995.2 423.5L995.4 424.3L992.7 424.1ZM984.7 433.2L986.7 431.9L987.2 432.3L985.0 433.7L984.7 433.2ZM981.7 431.6L982.1 432.9L980.4 433.2L979.6 431.9L981.7 431.6Z" fill="#fbe0c7" stroke="#fff" stroke-width="1.5"/>
+      <path d="M646.4 -74.4L637.5 -67.0L635.9 -62.5L637.4 -57.8L656.5 -51.4L669.0 -52.7L687.0 -53.0L687.9 -50.4L687.8 -45.7L686.2 -41.4L684.9 -28.7L683.4 -23.1L684.5 -17.6L687.2 -16.6L689.9 -19.1L694.2 -19.4L698.6 -18.3L701.8 -27.1L699.2 -28.5L696.6 -31.7L698.1 -34.0L705.8 -38.3L715.1 -38.4L710.1 -32.9L704.5 -30.4L713.7 -24.8L720.5 -23.7L718.9 -21.9L714.4 -20.2L710.2 -13.3L700.7 -7.8L701.7 -6.3L717.4 -6.9L724.2 -8.8L734.0 -14.2L738.1 -22.1L742.8 -24.3L744.1 -23.7L744.2 -18.2L735.3 -8.4L733.9 -5.4L740.4 -6.0L742.2 -7.4L747.1 -15.0L748.4 -20.4L748.9 -35.7L747.0 -39.0L748.3 -39.9L761.4 -35.5L768.4 -34.4L780.9 -38.1L783.7 -37.2L785.8 -35.0L796.1 -28.3L798.1 -26.1L801.5 -17.9L812.5 -8.5L822.7 -4.1L823.1 -2.3L829.6 2.9L834.7 4.7L835.5 9.3L833.2 13.1L828.4 16.7L818.9 13.4L817.4 13.6L818.5 15.7L825.4 21.8L830.9 24.3L831.2 32.5L830.5 36.9L826.9 41.9L828.1 44.8L838.3 53.0L835.0 58.3L834.5 64.2L831.0 66.8L826.8 72.6L820.4 77.2L817.4 86.2L812.5 94.1L811.9 102.0L807.2 112.9L805.7 123.9L807.6 141.9L810.4 144.0L805.3 151.5L805.3 155.2L806.8 157.9L807.0 165.1L804.3 176.6L800.8 185.7L800.3 188.7L801.1 191.2L802.5 192.5L797.5 200.8L795.8 211.7L793.9 216.0L790.3 220.3L782.7 226.6L774.9 235.5L770.1 239.3L763.5 250.3L758.2 261.2L744.7 275.3L741.9 282.6L738.4 288.9L736.7 297.7L732.6 301.1L729.2 310.3L718.3 324.3L715.7 329.1L707.3 336.8L698.3 347.5L687.2 357.2L685.1 361.2L680.8 365.5L676.2 372.3L669.4 379.1L668.0 383.6L665.8 386.8L660.8 388.9L657.2 391.8L646.2 409.3L644.8 412.4L644.6 415.2L637.4 421.7L633.3 428.6L626.3 432.9L619.1 438.8L601.8 449.6L597.1 453.7L587.4 458.8L583.5 458.9L575.1 461.7L569.7 464.6L566.4 463.5L564.4 459.7L560.2 460.4L555.2 456.8L550.9 457.0L547.8 455.4L542.0 456.5L543.1 441.1L542.3 437.8L539.8 440.8L533.2 446.3L530.5 447.3L528.0 447.3L529.0 444.0L532.6 439.3L530.3 438.3L525.7 440.4L516.6 451.6L512.7 459.1L509.4 461.3L507.9 464.6L505.1 467.7L500.8 466.8L498.3 467.4L492.1 465.6L490.6 466.4L494.7 472.2L491.3 480.7L489.9 481.7L484.8 471.6L486.6 470.2L486.3 467.8L484.6 465.5L481.3 464.5L482.3 462.1L486.4 459.6L493.6 457.6L498.1 457.9L502.2 455.7L502.8 449.8L505.7 445.3L508.4 435.0L507.9 431.1L505.9 429.5L505.6 420.9L506.8 407.9L508.2 405.0L502.0 379.4L499.0 373.3L499.4 371.3L502.7 368.6L507.3 368.1L514.4 365.3L518.7 361.0L521.1 355.7L523.9 354.1L525.7 351.4L527.5 350.4L529.4 352.7L531.6 354.0L562.5 363.4L568.2 358.9L567.6 355.1L568.2 350.7L570.5 343.2L573.2 341.0L578.6 338.3L579.5 336.4L579.0 334.0L581.1 326.5L585.5 323.2L587.4 318.2L587.1 315.1L592.3 310.5L593.6 305.3L592.4 299.5L597.5 290.3L599.1 279.9L601.1 274.8L603.4 272.3L602.2 264.7L606.1 259.8L612.4 258.4L616.0 255.1L619.3 250.7L621.0 246.8L615.1 233.4L618.3 227.7L618.2 223.3L615.0 220.4L611.5 219.0L606.3 218.2L591.7 222.5L586.2 225.4L583.0 228.6L579.7 230.2L569.2 229.8L565.1 231.6L557.1 237.0L555.0 236.7L552.8 239.2L550.4 244.4L547.6 246.8L544.5 246.1L525.3 248.3L518.0 248.2L515.0 246.4L510.3 246.2L503.9 247.5L500.1 247.8L498.7 247.0L497.3 241.2L495.1 237.4L491.4 233.6L490.7 228.9L493.1 223.3L493.7 219.6L491.9 215.7L489.0 213.4L487.0 209.5L485.6 208.3L485.9 204.9L487.7 200.8L485.6 197.1L479.2 196.8L474.1 195.7L469.0 192.2L461.1 182.4L457.1 178.9L454.6 178.5L452.7 176.9L451.6 174.1L447.9 174.1L445.5 175.6L443.4 174.5L439.4 175.3L437.6 174.7L436.1 172.8L429.6 170.8L428.1 169.5L428.7 167.4L428.0 165.9L425.9 164.9L410.9 166.7L403.3 166.3L393.9 161.9L393.3 159.9L388.7 156.2L387.1 153.0L386.9 148.7L387.5 144.5L390.0 138.5L383.8 134.7L381.9 132.4L382.0 129.0L380.8 127.9L382.1 123.7L382.1 120.6L380.8 116.9L368.5 99.8L367.4 94.2L365.6 90.5L366.1 87.9L364.6 84.7L364.7 82.2L363.7 80.6L361.6 79.6L360.9 77.7L361.3 73.7L359.8 70.2L355.2 64.0L353.4 55.3L351.5 53.3L351.1 48.3L349.1 46.3L349.7 45.1L346.4 41.4L345.0 38.2L343.8 37.1L340.2 35.9L339.3 34.3L340.7 30.7L340.3 28.7L336.8 26.0L334.6 22.9L330.0 22.1L328.4 20.3L328.8 17.2L327.4 15.5L325.7 14.8L324.1 15.3L308.8 8.5L305.5 8.8L303.4 9.9L302.7 11.8L300.4 11.5L294.8 8.2L289.2 7.4L281.3 1.3L279.1 1.8L265.9 -4.8L261.6 -6.3L260.0 -5.5L255.7 -5.7L251.9 -6.8L246.9 -6.3L233.7 -2.9L222.0 -2.7L220.6 -3.7L212.6 -2.3L190.5 3.6L176.9 5.0L167.9 9.9L158.8 18.8L152.2 24.3L148.2 26.6L146.6 29.6L147.3 33.3L150.7 34.6L156.8 33.5L161.9 34.1L166.4 36.2L167.7 39.3L166.1 43.6L166.6 47.8L169.1 51.8L169.4 56.6L167.2 61.9L161.6 67.4L152.8 72.8L147.3 78.1L144.1 85.8L137.3 96.4L137.0 99.5L129.4 110.1L129.1 113.8L127.3 117.1L124.0 120.0L122.0 123.2L121.2 126.6L118.2 130.0L119.1 131.1L122.6 132.2L124.1 135.5L123.4 140.8L121.3 144.7L117.7 147.0L112.2 148.5L105.0 149.2L95.2 154.3L76.6 168.7L70.9 167.7L63.8 164.6L56.3 163.9L44.8 159.0L38.1 155.2L34.0 151.0L23.2 147.2L20.5 147.1L7.0 152.7L-2.3 152.1L-7.3 149.8L-16.0 141.6L-26.7 136.9L-30.5 137.1L-38.8 135.7L-41.3 136.4L-46.2 138.7L-52.2 143.2L-64.5 148.9L-64.5 -86.8L668.7 -86.8L667.0 -84.8L653.3 -76.4L646.4 -74.4ZM886.0 -27.3L884.7 -24.1L884.3 -20.8L885.1 -17.9L884.5 -17.1L895.5 7.9L897.6 19.0L897.5 34.1L895.7 40.0L893.6 41.5L892.6 45.6L892.2 57.1L893.2 63.1L896.6 71.9L897.4 78.9L901.8 83.7L902.4 91.2L904.4 93.5L913.4 135.3L920.9 152.1L918.8 147.6L859.7 147.6L859.4 134.1L857.1 125.2L857.0 120.2L858.0 113.9L861.5 104.2L861.5 94.5L857.8 85.5L855.0 81.6L845.8 72.2L848.6 69.9L845.8 67.4L844.1 63.7L843.9 48.9L844.6 45.2L848.5 36.6L850.1 26.3L850.7 15.7L849.7 11.4L849.2 2.6L850.1 0.4L853.7 -2.4L859.4 -4.1L865.1 -0.2L868.5 -0.5L871.8 -2.0L873.7 -6.0L871.3 -8.1L872.7 -10.9L876.7 -11.9L877.1 -14.3L875.6 -14.6L877.7 -21.5L876.5 -24.6L865.7 -38.2L872.7 -38.1L874.7 -39.2L877.2 -44.1L879.4 -43.1L886.4 -32.2L886.0 -27.3ZM732.5 -70.9L728.9 -69.0L726.3 -65.2L724.5 -60.3L716.8 -54.9L714.8 -54.4L710.5 -61.9L708.5 -64.0L702.4 -60.4L701.0 -60.4L702.4 -64.7L705.9 -69.5L707.6 -70.2L712.2 -78.0L723.0 -74.2L726.8 -71.7L731.3 -72.0L732.5 -70.9ZM690.5 -67.7L684.3 -67.5L693.4 -73.5L699.3 -73.8L695.3 -66.2L692.5 -66.2L690.5 -67.7Z" fill="#dde4f5" stroke="#fff" stroke-width="1.5"/>
+      <path id="ss" d="M920.9 152.1L923.9 162.3L925.8 167.1L928.2 177.5L930.4 183.2L933.3 188.8L941.5 196.6L942.1 198.9L942.3 206.6L941.1 205.0L939.4 199.0L936.6 195.6L928.5 187.9L923.4 181.9L921.0 180.2L913.5 177.6L910.7 177.5L899.4 178.4L894.7 179.6L890.4 182.4L888.0 186.4L886.1 194.6L873.4 231.3L872.4 239.4L872.8 245.8L873.5 248.1L876.5 254.5L878.9 258.2L880.7 259.7L882.8 260.8L885.2 263.8L887.3 268.1L890.0 277.8L894.1 286.7L899.5 286.3L901.6 286.9L902.7 288.6L904.5 296.2L905.9 305.6L903.5 311.2L902.0 318.2L901.0 320.0L900.6 311.6L899.0 305.6L898.4 300.5L896.2 297.0L888.7 295.5L881.6 294.9L877.2 290.3L875.3 290.1L873.5 290.8L870.3 293.3L867.9 297.1L864.6 305.7L861.5 317.4L857.3 324.9L853.6 320.6L852.6 317.4L849.3 301.6L850.5 291.1L855.2 276.5L856.1 271.7L854.3 262.7L853.7 252.3L857.3 242.7L859.7 238.6L860.7 233.8L859.2 221.8L855.8 213.7L851.5 206.0L850.5 201.9L854.2 192.2L855.5 187.6L857.0 177.5L859.4 166.3L859.7 147.6L918.8 147.6L920.9 152.1Z" fill="#dde4f5" stroke="#fff" stroke-width="1"/>
+      <path class="after" d="M920.9 152.1L923.9 162.3L925.8 167.1L928.2 177.5L930.4 183.2L933.3 188.8L941.5 196.6L942.1 198.9L942.3 206.6L941.1 205.0L939.4 199.0L936.6 195.6L928.5 187.9L923.4 181.9L921.0 180.2L913.5 177.6L910.7 177.5L899.4 178.4L894.7 179.6L890.4 182.4L888.0 186.4L886.1 194.6L873.4 231.3L872.4 239.4L872.8 245.8L873.5 248.1L876.5 254.5L878.9 258.2L880.7 259.7L882.8 260.8L885.2 263.8L887.3 268.1L890.0 277.8L894.1 286.7L899.5 286.3L901.6 286.9L902.7 288.6L904.5 296.2L905.9 305.6L903.5 311.2L902.0 318.2L901.0 320.0L900.6 311.6L899.0 305.6L898.4 300.5L896.2 297.0L888.7 295.5L881.6 294.9L877.2 290.3L875.3 290.1L873.5 290.8L870.3 293.3L867.9 297.1L864.6 305.7L861.5 317.4L857.3 324.9L853.6 320.6L852.6 317.4L849.3 301.6L850.5 291.1L855.2 276.5L856.1 271.7L854.3 262.7L853.7 252.3L857.3 242.7L859.7 238.6L860.7 233.8L859.2 221.8L855.8 213.7L851.5 206.0L850.5 201.9L854.2 192.2L855.5 187.6L857.0 177.5L859.4 166.3L859.7 147.6L918.8 147.6L920.9 152.1Z" fill="url(#hjp)" stroke="#f0861f" stroke-width="1"/>
+      <path id="kw" class="before" d="M220.5 609.2L217.0 613.5L213.6 618.4L209.1 622.7L207.2 623.5L205.3 625.2L203.4 625.4L201.4 624.6L199.2 624.9L197.8 627.0L199.0 629.7L198.4 630.9L194.1 632.4L187.7 633.4L185.1 635.2L184.1 636.2L182.7 636.8L181.3 633.2L180.9 628.5L185.9 626.8L199.3 620.3L197.7 615.5L198.9 613.4L201.9 610.0L203.9 608.3L202.7 607.7L194.0 608.8L188.9 608.7L186.3 608.3L187.1 605.5L222.6 601.2L223.5 607.3L220.5 609.2Z" fill="url(#hru)" stroke="#1f3c8f" stroke-width="1"/>
+      <path class="after" d="M220.5 609.2L217.0 613.5L213.6 618.4L209.1 622.7L207.2 623.5L205.3 625.2L203.4 625.4L201.4 624.6L199.2 624.9L197.8 627.0L199.0 629.7L198.4 630.9L194.1 632.4L187.7 633.4L185.1 635.2L184.1 636.2L182.7 636.8L181.3 633.2L180.9 628.5L185.9 626.8L199.3 620.3L197.7 615.5L198.9 613.4L201.9 610.0L203.9 608.3L202.7 607.7L194.0 608.8L188.9 608.7L186.3 608.3L187.1 605.5L222.6 601.2L223.5 607.3L220.5 609.2Z" fill="url(#hjp)" stroke="#f0861f" stroke-width="1"/>
+      <text class="ctry" x="435" y="122" text-anchor="middle">Российская империя</text><text class="ctry" x="323" y="399" text-anchor="middle">Маньчжурия</text><text class="ctry" x="58" y="703" text-anchor="middle">Китай</text><text class="ctry" x="410" y="651" text-anchor="middle">Корея</text><text class="ctry" x="739" y="686" text-anchor="middle">Япония</text><text class="seal" x="248" y="790" text-anchor="middle">Жёлтое море</text><text class="seal" x="590" y="556" text-anchor="middle">Японское море</text><text class="seal" x="958" y="78" text-anchor="middle">Охотское море</text><text class="seal" x="681" y="929" text-anchor="middle">Тихий океан</text><text class="seal" x="345" y="859" text-anchor="middle">Цусимский пролив</text>
+      <text class="town before" x="139.5" y="685.3" text-anchor="middle" style="fill:#1f3c8f">аренда России с 1898</text>
+      <text class="town after" x="139.5" y="685.3" text-anchor="middle" style="fill:#c96714">к Японии в 1905</text>
+      <text class="town after" x="887.0" y="346.0" text-anchor="end" style="fill:#c96714">юг Сахалина — к Японии в 1905</text>
+      <path d="M3 61L359.0 332.1L529.0 446.2M359.0 332.1L317 413L255.8 503.5L247.4 526.5L197.4 628.5L185.5 633.3" fill="none" stroke="#5b6070" stroke-width="5" stroke-linejoin="round" opacity=".55"/>
+      <path d="M3 61L359.0 332.1L529.0 446.2M359.0 332.1L317 413L255.8 503.5L247.4 526.5L197.4 628.5L185.5 633.3" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" stroke-linejoin="round" opacity=".9"/>
+      <text class="town" x="452.0" y="379.0" text-anchor="middle" style="fill:#5b6070">КВЖД</text>
+      <path class="route" d="M292 714L315 648" stroke="#f0861f" stroke-dasharray="2 9" marker-end="url(#ah-or)"/>
+      <path class="route" d="M325 630L301.1 595.1" stroke="#f0861f" stroke-width="6" stroke-dasharray="14 7" marker-end="url(#ah-or)"/><path class="route" d="M273.1 563.1L263.4 528.5L271.8 515.5" stroke="#f0861f" stroke-width="6" stroke-dasharray="14 7" marker-end="url(#ah-or)"/>
+      <text class="town" x="300" y="750" text-anchor="end" style="fill:#c96714">1-я армия — февраль 1904</text>
+      <text class="town" x="232" y="718" text-anchor="end" style="fill:#c96714">2-я армия — апрель 1904</text>
+      <path class="route" d="M236 700L214 664L200 640" stroke="#f0861f" stroke-dasharray="2 9" marker-end="url(#ah-or)"/>
+      <path class="route" d="M878 396L876 346L875.0 298.0" stroke="#f0861f" stroke-dasharray="2 9" marker-end="url(#ah-or)"/>
+      <path class="route" d="M372 964L420 905L439.2 844.9" stroke="#1f3c8f" stroke-dasharray="10 8" marker-end="url(#ah-nv)"/>
+      <path class="route" d="M453.2 810.9L500 700L533.0 468.2" stroke="#1f3c8f" stroke-width="3" stroke-dasharray="2 8" opacity=".55"/>
+      <text class="town" x="499.0" y="506.2" text-anchor="end" style="fill:#1f3c8f">цель эскадры</text>
+      <text class="town" x="380" y="955" text-anchor="start" style="fill:#1f3c8f">↑ эскадра Рожественского из Балтики</text>
+      <circle cx="529.0" cy="446.2" r="4" fill="#fff" stroke="var(--mut)" stroke-width="2"/><text class="town" x="539.0" y="450.2" text-anchor="start">Владивосток</text><circle cx="247.4" cy="526.5" r="4" fill="#fff" stroke="var(--mut)" stroke-width="2"/><text class="town" x="237.4" y="540.5" text-anchor="end">Ляоян</text><circle cx="197.4" cy="628.5" r="4" fill="#fff" stroke="var(--mut)" stroke-width="2"/><text class="town" x="207.4" y="622.5" text-anchor="start">Дальний</text><circle cx="370.3" cy="687.6" r="4" fill="#fff" stroke="var(--mut)" stroke-width="2"/><text class="town" x="380.3" y="681.6" text-anchor="start">Сеул</text><circle cx="780.3" cy="768.7" r="4" fill="#fff" stroke="var(--mut)" stroke-width="2"/><text class="town" x="790.3" y="772.7" text-anchor="start">Токио</text><circle cx="29.0" cy="586.0" r="4" fill="#fff" stroke="var(--mut)" stroke-width="2"/><text class="town" x="37.0" y="576.0" text-anchor="start">Пекин</text><circle cx="631.3" cy="213.6" r="4" fill="#fff" stroke="var(--mut)" stroke-width="2"/><text class="town" x="641.3" y="217.6" text-anchor="start">Хабаровск</text>
+      <text class="town" x="905" y="580" text-anchor="middle" style="fill:#2d4fae">в США →</text>
+      <g id="regions"></g>
+    </svg></div>
+    
+  </div>
+
+  <div class="below">
+    <div class="panel">
+      <h3>Цвета на карте</h3>
+      <div class="leg">
+        <div><i style="background:var(--pu)"></i>дальневосточная политика</div>
+        <div><i style="background:var(--navy)"></i>война на море</div>
+        <div><i style="background:var(--or)"></i>война на суше; оранжевые стрелки — высадки и наступление японских армий</div>
+        <div><i style="background:repeating-linear-gradient(90deg,#9da1ad 0 6px,#fff 6px 12px)"></i>КВЖД — железная дорога</div>
+        <div><i style="background:repeating-linear-gradient(55deg,#7f9de3 0 5px,#4f72cf 5px 8px)"></i>мирный договор</div>
+      </div>
+      <p class="small">Прогресс сохраняется в этом браузере. <button id="reset" style="border:0;background:none;color:var(--navy);text-decoration:underline;padding:0;font-size:14px">Начать заново</button></p>
+    </div>
+    <div class="panel">
+      <h3>Точки на карте</h3>
+      <div class="regs" id="list"></div>
+    </div>
+  </div>
+
+  <div class="final" id="final" hidden>
+    <svg class="kbig" aria-hidden="true"><use href="#kasa"/></svg>
+    <div><h3 id="ftitle">Твоя судьба в 1904–1905 годах</h3><div class="fate" id="ftier"></div><p id="ftext"></p></div>
+    <img id="fimg" src="assets/cats/sparkle.webp" alt="">
+  </div>
+</div>
+
+<div id="game" hidden></div>
+<div id="rules" hidden></div>
+
+<script>
+{
+const KIND={dv:{c:'#7a4fc4',f:'#7a4fc4',t:'дальневосточная политика'},sea:{c:'#1f3c8f',f:'#1f3c8f',t:'война на море'},land:{c:'#f0861f',f:'#f0861f',t:'война на суше'},dip:{c:'#4f72cf',f:'url(#hatch)',t:'мир'}};
+const R=[
+{id:'kvzd',name:'КВЖД',sub:'дальневосточная политика, 1896–1903',kind:'dv',p:'Харбин',
+ tasks:[
+ {type:'date',items:[
+  ['Секретный договор России и Китая об оборонительном союзе','1896',['1896','1898','1894','1903']],
+  ['Строительство Китайско-Восточной железной дороги (КВЖД)','1897–1903',['1897–1903','1891–1916','1896–1898','1904–1905']],
+  ['Германия взяла под свой контроль порт Циндао','1897',['1897','1898','1900','1895']],
+  ['Договор России и Китая об аренде Ляодунского полуострова и Порт-Артура','март 1898',['март 1898','май 1898','январь 1903','август 1896']],
+  ['Лондонский договор: оформлен англо-японский союз против России','1902',['1902','1898','1904','1907']],
+  ['Николай II созвал совещание по делам Дальнего Востока','январь 1903',['январь 1903','январь 1904','март 1898','октябрь 1904']],
+  ['На сколько лет Россия безвозмездно арендовала Порт-Артур?','25 лет',['25 лет','99 лет','10 лет','50 лет']]]},
+ {type:'person',label:'Знай страну',how:'Какая страна? Выбери из четырёх.',pool:['Россия','Япония','Китай','Германия','Англия','США'],items:[
+  ['Разгромила Китай в войне 1894–1895 гг., захватила Тайвань и мечтала о «великой» империи','Япония'],
+  ['Согласился, чтобы через его территорию проложили КВЖД','Китай'],
+  ['В 1897 г. взяла под контроль порт Циндао','Германия'],
+  ['Получила незамерзающий порт в Жёлтом море с правом создать там военно-морскую базу','Россия'],
+  ['Заключила с Японией союз по Лондонскому договору 1902 г.','Англия'],
+  ['Вместе с Англией давала Японии кредиты, металл, нефть, оружие и суда','США']]},
+ {type:'order',q:'Расставь по порядку',items:['Япония разгромила Китай и захватила Тайвань','Договор России и Китая об оборонительном союзе','Германия взяла порт Циндао','Аренда Ляодунского полуострова и Порт-Артура','Англо-японский союз (Лондонский договор)','Совещание по делам Дальнего Востока']}]},
+{id:'chem',name:'Чемульпо',sub:'начало войны, январь–март 1904',kind:'sea',p:'Чемульпо',
+ tasks:[
+ {type:'date',items:[
+  ['Японские корабли без объявления войны атаковали русскую эскадру на внешнем рейде Порт-Артура','ночь на 27 января 1904',['ночь на 27 января 1904','31 марта 1904','20 декабря 1904','14 мая 1905']],
+  ['Бой крейсера «Варяг» и канонерской лодки «Кореец» у Чемульпо','27 января 1904',['27 января 1904','26 января 1903','31 марта 1904','25 февраля 1905']],
+  ['Вице-адмирал Макаров прибыл в Порт-Артур','февраль 1904',['февраль 1904','январь 1903','апрель 1904','октябрь 1904']],
+  ['Броненосец «Петропавловск» подорвался на мине','31 марта 1904',['31 марта 1904','27 января 1904','20 декабря 1904','15 мая 1905']],
+  ['Сколько кораблей было в японской эскадре, напавшей у Чемульпо?','14',['14','9','2','6']],
+  ['Сколько моряков «Варяга» погибло в бою?','31',['31','652','200','29']],
+  ['Сколько русских кораблей получили серьёзные повреждения при атаке на Порт-Артур?','два броненосца и крейсер',['два броненосца и крейсер','четыре броненосца и крейсер','шесть кораблей','один броненосец']]]},
+ {type:'person',label:'Знай героя или корабль',how:'Кто или что это? Выбери из четырёх.',pool:['«Варяг»','«Кореец»','«Петропавловск»','В. Руднев','С. Макаров','В. Верещагин'],items:[
+  ['Крейсер, который команда затопила, чтобы он не достался врагу','«Варяг»'],
+  ['Канонерская лодка, которую взорвали, хотя она не получила повреждений','«Кореец»'],
+  ['Флагманский броненосец, подорвавшийся на мине при выходе из гавани','«Петропавловск»'],
+  ['Капитан первого ранга, командир «Варяга»; в бою был контужен','В. Руднев'],
+  ['Новый командующий Тихоокеанским флотом, развернул активные боевые действия','С. Макаров'],
+  ['Знаменитый художник-баталист, погиб на «Петропавловске»','В. Верещагин']]},
+ {type:'order',q:'Расставь по порядку',items:['Японская эскадра подошла к Чемульпо','Атака японцев на эскадру у Порт-Артура','Неравный бой «Варяга» и «Корейца»','«Варяг» затоплен, «Кореец» взорван','Макаров прибыл в Порт-Артур','Гибель «Петропавловска» и Макарова']}]},
+{id:'lyao',name:'Тюренчен и Ляоян',sub:'война на суше, 1904',kind:'land',p:'Тюренчен',
+ tasks:[
+ {type:'date',items:[
+  ['1-я японская армия высадилась в Корее','февраль 1904',['февраль 1904','апрель 1904','август 1904','октябрь 1904']],
+  ['1-я японская армия перешла границу Маньчжурии','середина апреля 1904',['середина апреля 1904','конец июля 1904','февраль 1905','январь 1904']],
+  ['2-я японская армия высадилась на Ляодунском полуострове, в тылу Порт-Артура','апрель 1904',['апрель 1904','февраль 1904','декабрь 1904','июнь 1905']],
+  ['Три японские армии атаковали русские позиции под Ляояном','август 1904',['август 1904','апрель 1904','февраль 1905','май 1905']],
+  ['Русские войска потерпели поражение в неравном бою у Тюренчена','апрель 1904',['апрель 1904','август 1904','январь 1904','февраль 1905']]]},
+ {type:'person',label:'Знай место',how:'Где это было? Выбери из четырёх.',pool:['Тюренчен','Ляоян','Мукден','Порт-Артур','Чемульпо','Корея'],items:[
+  ['В феврале 1904 г. здесь высадилась 1-я японская армия','Корея'],
+  ['В неравном бою у этого города русские войска потерпели поражение','Тюренчен'],
+  ['Сюда русские войска отступили после Тюренчена','Ляоян'],
+  ['К этому городу Куропаткин приказал отступить в августе 1904 г.','Мукден'],
+  ['В тылу этой крепости высадилась 2-я японская армия','Порт-Артур']]},
+ {type:'sort',q:'Кто это сделал?',bins:['Россия','Япония'],items:[
+  ['высадила армию в Корее',1],['перешла границу Маньчжурии',1],['высадила армию на Ляодунском полуострове',1],['атаковала тремя армиями под Ляояном',1],['понесла под Ляояном огромные потери',1],
+  ['проиграла бой у Тюренчена',0],['готовилась наступать на восточном фланге',0],['решила не рисковать и отступила к Мукдену',0]]}]},
+{id:'pa',name:'Порт-Артур',sub:'оборона крепости, июль–декабрь 1904',kind:'sea',p:'Порт-Артур',
+ tasks:[
+ {type:'date',items:[
+  ['Японцы придвинули осадную артиллерию и атаковали крепость с суши','конец июля 1904',['конец июля 1904','февраль 1904','декабрь 1904','май 1905']],
+  ['Сколько длилась оборона Порт-Артура?','июль–декабрь 1904',['июль–декабрь 1904','февраль–август 1904','январь–май 1905','апрель–июль 1904']],
+  ['Погиб генерал Р. Кондратенко','декабрь 1904',['декабрь 1904','март 1904','август 1904','февраль 1905']],
+  ['Стессель сдал Порт-Артур японцам','20 декабря 1904',['20 декабря 1904','25 февраля 1905','31 марта 1904','23 августа 1905']],
+  ['Какую часть личного состава японцы потеряли при первом штурме?','треть',['треть','половину','четверть','десятую часть']],
+  ['Потери русской армии при обороне Порт-Артура (погибшие и раненые)','до 30 тыс.',['до 30 тыс.','свыше 100 тыс.','около 5 тыс.','около 200 тыс.']],
+  ['Потери японцев под Порт-Артуром','свыше 100 тыс.',['свыше 100 тыс.','до 30 тыс.','около 10 тыс.','около 500 тыс.']]]},
+ {type:'person',items:[
+  ['Начальник сухопутной обороны крепости, талантливый генерал-лейтенант; погиб в декабре 1904 г.','Р. Кондратенко'],
+  ['Командующий гарнизоном; сдал крепость, хотя большинство совета обороны было против','А. Стессель'],
+  ['Командующий Маньчжурской армией','А. Куропаткин'],
+  ['Командующий Тихоокеанским флотом, погиб при выходе из гавани Порт-Артура','С. Макаров']]},
+ {type:'sort',q:'О ком это?',bins:['Защитники крепости','Японцы'],items:[
+  ['до 30 тыс. погибших и раненых',0],['большинство совета обороны — за продолжение обороны',0],['героизм вызывал восхищение даже у противника',0],
+  ['свыше 100 тыс. потерь',1],['потеряв треть состава, перешли к осаде',1],['командующий совершил харакири',1]]}]},
+{id:'muk',name:'Мукден',sub:'сражение, февраль 1905',kind:'land',p:'Мукден',
+ tasks:[
+ {type:'date',items:[
+  ['Сражение под Мукденом','февраль 1905',['февраль 1905','август 1904','май 1905','октябрь 1904']],
+  ['Куропаткин отдал приказ об отступлении из-под Мукдена','22 февраля 1905',['22 февраля 1905','25 февраля 1905','20 декабря 1904','14 мая 1905']],
+  ['Японцы заняли Мукден','25 февраля 1905',['25 февраля 1905','22 февраля 1905','23 августа 1905','27 января 1904']],
+  ['Падение Порт-Артура, после которого японцев перебросили под Мукден','20 декабря 1904',['20 декабря 1904','31 марта 1904','14 мая 1905','25 февраля 1905']]]},
+ {type:'person',items:[
+  ['Отдал приказ об отступлении из-под Мукдена 22 февраля 1905 г.','А. Куропаткин'],
+  ['Под Ляояном решил не рисковать и не перешёл в наступление','А. Куропаткин'],
+  ['Командовал 2-й Тихоокеанской эскадрой','З. Рожественский'],
+  ['Командир крейсера «Варяг»','В. Руднев'],
+  ['Сдал Порт-Артур японцам 20 декабря 1904 г.','А. Стессель']]},
+ {type:'sort',q:'В каком году это было?',bins:['1904','1905'],items:[
+  ['бой у Чемульпо',0],['гибель Макарова',0],['бой у Тюренчена',0],['сражение под Ляояном',0],['сдача Порт-Артура',0],
+  ['сражение под Мукденом',1],['Цусимское сражение',1],['высадка японцев на Сахалине',1],['Портсмутский мир',1]]}]},
+{id:'tsu',name:'Цусима',sub:'гибель эскадры, май 1905',kind:'sea',p:'Цусима',
+ tasks:[
+ {type:'date',items:[
+  ['2-я Тихоокеанская эскадра вышла из Балтийского моря','октябрь 1904',['октябрь 1904','январь 1904','май 1905','август 1904']],
+  ['Русская эскадра вошла в Цусимский пролив','14 мая 1905',['14 мая 1905','15 мая 1905','25 февраля 1905','23 августа 1905']],
+  ['Гибель 2-й Тихоокеанской эскадры в Цусимском сражении','14–15 мая 1905',['14–15 мая 1905','22–25 февраля 1905','июль–декабрь 1904','26–27 января 1904']],
+  ['Что потеряла русская эскадра к концу первого дня боя?','четыре броненосца и крейсер',['четыре броненосца и крейсер','все 11 броненосцев','два броненосца и крейсер','один флагман']],
+  ['Сколько русских кораблей погибло на второй день, 15 мая?','6',['6','11','14','4']],
+  ['Когда вышел из строя флагманский броненосец?','менее чем через час',['менее чем через час','к концу дня','на второй день','через сутки']]]},
+ {type:'sort',q:'О ком это?',bins:['2-я Тихоокеанская эскадра','японский флот'],items:[
+  ['вышла из Балтийского моря',0],['обогнула Африку и Азию',0],['шла к Порт-Артуру или Владивостоку',0],['флагман вышел из строя, командующий ранен',0],
+  ['оснащён современным оборудованием и артиллерией',1],['поджидал в Цусимском проливе',1]]},
+ {type:'order',q:'Расставь по порядку',items:['Эскадра Рожественского вышла из Балтийского моря','Стессель сдал Порт-Артур','Японцы заняли Мукден','Эскадра вошла в Цусимский пролив','Флагман вышел из строя, Рожественский ранен','Погибли ещё шесть русских кораблей']}]},
+{id:'sakh',name:'Сахалин',sub:'конец войны, лето 1905',kind:'land',p:'Сахалин',
+ tasks:[
+ {type:'date',items:[
+  ['Японцы высадились на острове Сахалин','июнь 1905',['июнь 1905','февраль 1905','октябрь 1904','август 1905']],
+  ['Сколько японских дивизий высадилось на Сахалине?','две',['две','три','пять','одна']],
+  ['Сколько продолжалась неравная борьба за Сахалин?','два месяца',['два месяца','две недели','полгода','год']],
+  ['Кто вместе с немногочисленными регулярными войсками защищал Сахалин?','ополчения из каторжан',['ополчения из каторжан','моряки «Варяга»','казачьи полки','2-я Тихоокеанская эскадра']]]},
+ {type:'sort',q:'Почему стороны пошли на мир?',bins:['Россия','Япония','Европа и США'],items:[
+  ['в стране разгоралась революция',0],['военные поражения стали катализатором революции',0],
+  ['находилась на грани экономического истощения',1],['победы дались слишком большой ценой',1],
+  ['обеспокоены чрезмерным усилением Японии',2],['не хотели дальнейшего ослабления России',2]]},
+ {type:'order',q:'Расставь по порядку',items:['Японцы заняли Мукден','Цусимское сражение','Высадка японцев на Сахалине','Подписание Портсмутского мира']}]},
+{id:'ports',name:'Портсмут',sub:'мирный договор, август 1905',kind:'dip',p:'Портсмут',
+ tasks:[
+ {type:'date',items:[
+  ['Подписан Портсмутский мирный договор (по старому стилю)','23 августа 1905',['23 августа 1905','25 февраля 1905','14 мая 1905','20 декабря 1904']],
+  ['Портсмутский мир — дата по новому стилю','5 сентября 1905',['5 сентября 1905','23 августа 1905','5 сентября 1904','1 октября 1905']],
+  ['Англия заключила «сердечное согласие» с Францией','1904',['1904','1907','1902','1905']],
+  ['Соглашение России и Великобритании об Иране, Афганистане и Тибете','август 1907',['август 1907','август 1905','январь 1903','1904']]]},
+ {type:'person',items:[
+  ['Президент США, посредник на переговорах о мире','Т. Рузвельт'],
+  ['Глава русской делегации в Портсмуте','С. Витте'],
+  ['Получил за мир титул графа и насмешливое прозвище «граф Полусахалинский»','С. Витте'],
+  ['Пожаловал Витте титул графа','Николай II']]},
+ {type:'sort',q:'Условия Портсмутского мира',bins:['Получила Япония','Обязались обе стороны'],items:[
+  ['Корея — сфера японских интересов',0],['южная часть Сахалина',0],['аренда Ляодунского полуострова с Порт-Артуром и Дальним',0],['право рыболовства у русских берегов',0],
+  ['вывести войска из Маньчжурии',1]]}]}
+];
+const LAB={"kvzd": [359, 292, "middle", "1896–1903"], "chem": [372, 738, "middle", "27 января 1904"], "lyao": [312, 585, "start", "апрель–август 1904"], "pa": [150, 600, "end", "июль–декабрь 1904"], "muk": [228, 478, "end", "февраль 1905"], "tsu": [470, 838, "start", "14–15 мая 1905"], "sakh": [848, 276, "end", "июнь 1905"], "ports": [905, 655, "middle", "23 августа 1905"]};R.forEach(r=>{const l=LAB[r.id];r.lab=l.slice(0,3);r.yr=l[3]});
+const EP={"Харбин": [359.0, 332.1], "Чемульпо": [358.7, 691.5], "Тюренчен": [287.1, 575.1], "Порт-Артур": [185.5, 633.3], "Мукден": [255.8, 503.5], "Цусима": [445.2, 826.9], "Сахалин": [879.0, 280.0], "Портсмут": [905, 610]};
+const PEOPLE=['С. Витте','В. Плеве','Николай II','В. Руднев','С. Макаров','В. Верещагин','А. Куропаткин','Р. Кондратенко','А. Стессель','З. Рожественский','Т. Рузвельт'];
+
+const TN={date:'Даторубка',person:'Знай личность',sort:'Расставь',order:'Расставь'};const TL=t=>t.label||TN[t.type];
+const CATS=['point','glasses','books','clock','heart','sparkle'];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const maxOf=t=>t.type==='date'?Math.min(t.items.length,6):t.type==='person'?t.items.length:t.items.length;
+const regMax=r=>r.tasks.reduce((s,t)=>s+maxOf(t),0);
+const TOTAL=R.reduce((s,r)=>s+regMax(r),0);
+
+let st={};
+const load=d=>{st=d&&d.st?d.st:{};if(!d||!d.st){try{st=JSON.parse(localStorage.getItem('karta-rjw')||'{}')}catch(e){st={}}}};
+const save=()=>{try{localStorage.setItem('karta-rjw',JSON.stringify(st))}catch(e){}};
+
+function drawMap(){
+  const g=$('#regions');
+  $('#map').classList.toggle('peace',st.ports!=null);
+  g.innerHTML=R.map(r=>{const k=KIND[r.kind],s=st[r.id],[x,y]=EP[r.p],[lx,ly,an]=r.lab;const w=Math.max(110,r.name.length*13),hx=an==='middle'?lx-w/2:an==='end'?lx-w:lx;
+    return `<g class="mk${s!=null?' done':''}" data-id="${r.id}" tabindex="0" role="button" aria-label="${esc(r.name)}: ${esc(r.sub)}">
+    <rect class="hit" x="${hx-6}" y="${ly-26}" width="${w+12}" height="${r.yr?46:34}" rx="12"/><circle class="hit" cx="${x}" cy="${y}" r="26"/>
+    <circle class="ring" cx="${x}" cy="${y}" r="21" stroke="${k.c}"/><circle class="dotm" cx="${x}" cy="${y}" r="14" fill="${k.f}"/>
+    ${s!=null?`<text class="ck" x="${x}" y="${y+6}" text-anchor="middle">✓</text>`:''}
+    <text x="${lx}" y="${ly}" text-anchor="${an}" class="lbl dk" style="fill:${r.kind==='dip'?'#2d4fae':k.c};stroke:#fff">${esc(r.name)}</text>
+    <text x="${lx}" y="${ly+16}" text-anchor="${an}" class="sub dk">${s!=null?'✓ '+s+' из '+regMax(r):esc(r.yr)}</text></g>`}).join('');
+  const tip=$('#tip'),mc=$('.mapcard');
+  const hov=(id,on,ev)=>{g.querySelectorAll(`.mk[data-id="${id}"]`).forEach(x=>x.classList.toggle('hov',on));
+    if(!on||!ev){tip.hidden=true;return}const r=R.find(x=>x.id===id),k=KIND[r.kind],sc=st[id];
+    tip.style.setProperty('--c',k.c);tip.innerHTML=`<b>${esc(r.name)}</b>${esc(k.t)}: ${esc(r.sub)}<br>${sc!=null?'пройдено: '+sc+' из '+regMax(r):'нажми, чтобы начать'}`;tip.hidden=false;
+    const b=mc.getBoundingClientRect();let x=ev.clientX-b.left+16,y=ev.clientY-b.top+16;if(x>b.width-250)x-=270;tip.style.left=x+'px';tip.style.top=y+'px'};
+  g.querySelectorAll('.mk').forEach(el=>{const id=el.dataset.id;el.onmousemove=e=>hov(id,true,e);el.onmouseleave=()=>hov(id,false);el.onfocus=()=>hov(id,true);el.onblur=()=>hov(id,false);
+    el.onclick=()=>{tip.hidden=true;open(id)};el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(id)}}});
+  $('#list').innerHTML=R.map(r=>{const k=KIND[r.kind],s=st[r.id];return `<button class="rb" style="--c:${k.c}" data-id="${r.id}"><span class="dot"></span><span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span>${s!=null?`<span class="st">✓ ${s}/${regMax(r)}</span>`:''}</button>`}).join('');
+  $('#list').querySelectorAll('.rb').forEach(b=>b.onclick=()=>open(b.dataset.id));
+  const sum=R.reduce((a,r)=>a+(st[r.id]||0),0),done=R.filter(r=>st[r.id]!=null).length;
+  $('#sc').textContent=sum;$('#scof').textContent='из '+TOTAL+' очков';$('#scbar').style.width=(sum/TOTAL*100)+'%';
+  $('#hintT').textContent=done===0?'Начни с КВЖД: там всё началось':done<R.length?'Пройдено точек: '+done+' из '+R.length:'Вся война пройдена!';
+  const f=$('#final');f.hidden=done<R.length;
+  if(done===R.length){const p=sum/TOTAL;const t=p>=.9?['Врагу не сдаёшься, как «Варяг»','Все даты, все корабли и все генералы на своих местах. Экипаж «Варяга» принимает тебя в свою команду.','sparkle']:p>=.7?['Защитник Порт-Артура','Ты держишь оборону до последнего, хотя пара дат ещё дрогнула. Кондратенко гордился бы тобой.','glasses']:p>=.5?['Граф Полусахалинский','Мир заключён, но уступок многовато. Перечитай скрипт — и выторгуешь у истории больше.','books']:['Застрял в Цусимском проливе','Эскадра обогнула Африку и Азию, а даты так и не нашлись. Вернись к скрипту и попробуй снова.','lying'];
+   $('#ftier').textContent=t[0];$('#ftext').textContent=sum+' из '+TOTAL+' очков. '+t[1];$('#fimg').src='assets/cats/'+t[2]+'.webp'}
+}
+
+let cur=null;
+function open(id){
+  const r=R.find(x=>x.id===id);const k=KIND[r.kind];
+  cur={r,k,step:0,pts:0,res:[]};
+  const gm=$('#game');gm.hidden=false;gm.innerHTML=`<div class="gbox" style="--c:${k.c}" role="dialog" aria-modal="true" aria-label="${esc(r.name)}"><div class="ghead"><div><h2>${esc(r.name)}</h2><small>${esc(r.sub)}</small></div><button class="x" aria-label="Закрыть">×</button></div><div class="steps"></div><div class="gbody"></div></div>`;
+  gm.querySelector('.x').onclick=close;
+  runStep();
+}
+function close(){clearTimeout(tmr);$('#game').hidden=true;$('#game').innerHTML='';cur=null;drawMap()}
+function steps(){cur&&($('#game .steps').innerHTML=cur.r.tasks.map((t,i)=>`<span class="${i===cur.step?'on':i<cur.step?'ok':''}">${i+1}. ${TL(t)}</span>`).join('')+`<span class="${cur.step>=3?'on':''}">итог</span>`)}
+function next(add){cur.pts+=add;cur.res.push(add);cur.step++;runStep()}
+function runStep(){
+  steps();const b=$('#game .gbody');b.scrollTop=0;$('#game .gbox').scrollTop=0;
+  if(cur.step>=cur.r.tasks.length)return result(b);
+  const t=cur.r.tasks[cur.step];
+  if(t.type==='date'||t.type==='person')quiz(b,t);else if(t.type==='sort')sorter(b,t);else orderer(b,t);
+}
+let tmr=null;
+function quiz(b,t){
+  const isD=t.type==='date';const items=shuf(t.items).slice(0,isD?6:t.items.length);let i=0,ok=0;
+  const pool=isD?[...new Set(R.flatMap(r=>r.tasks.filter(x=>x.type==='date').flatMap(x=>x.items.filter(it=>!it[2]).map(it=>it[1]))))]:(t.pool||PEOPLE);
+  const cat=CATS[Math.floor(Math.random()*CATS.length)];
+  const ask=()=>{
+    const [q,a,o]=items[i];
+    const near=isD?pool.filter(y=>y!==a).sort((x,y)=>Math.abs(+x-+a)-Math.abs(+y-+a)).slice(0,6):shuf(pool.filter(p=>p!==a));
+    const opts=shuf(o?o:[a,...shuf(near).slice(0,3)]);
+    b.innerHTML=`<div class="task"><h3>${esc(TL(t))}</h3><p class="how">${isD?'Руби правильный ответ, пока не кончилось время.':esc(t.how||'Кто это? Выбери личность по описанию.')}</p>
+    <div class="qcard"><img src="assets/cats/${cat}.webp" alt=""><div><div class="qn">вопрос ${i+1} из ${items.length} · верно ${ok}</div><div class="qt">${esc(q)}</div>${isD?'<div class="timer"><i></i></div>':''}</div></div>
+    <div class="opts">${opts.map(x=>`<button class="opt">${esc(x)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`;
+    const bar=b.querySelector('.timer i');
+    if(bar){bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:15000,fill:'forwards'})}
+    const pick=btn=>{clearTimeout(tmr);const all=b.querySelectorAll('.opt');all.forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add('ok')});
+      const fb=b.querySelector('.fb');const right=btn&&btn.textContent===a;
+      if(bar)bar.getAnimations().forEach(an=>an.pause());
+      if(right){ok++;fb.className='fb ok';fb.textContent='Верно!'}else{if(btn)btn.classList.add('bad');fb.className='fb bad';fb.textContent=(btn?'Мимо. ':'Время вышло. ')+'Правильно: '+a}
+      setTimeout(()=>{i++;i<items.length?ask():next(ok)},right?900:1900)};
+    b.querySelectorAll('.opt').forEach(x=>x.onclick=()=>pick(x));
+    if(isD)tmr=setTimeout(()=>pick(null),15000);
+  };ask();
+}
+function sorter(b,t){
+  const items=shuf(t.items.map((x,j)=>({t:x[0],bin:x[1],j,at:-1})));let sel=null;
+  const draw=()=>{
+    const chip=it=>`<button class="chip${sel===it.j?' sel':''}" draggable="true" data-j="${it.j}">${esc(it.t)}</button>`;
+    b.innerHTML=`<div class="task"><h3>Расставь</h3><p class="how">${esc(t.q)} Нажми на карточку, потом на колонку — или перетащи.</p>
+    <div class="deck" data-bin="-1">${items.filter(x=>x.at<0).map(chip).join('')||'<span style="color:var(--mut);font-size:15px">Все карточки разложены — проверяй!</span>'}</div>
+    <div class="bins">${t.bins.map((n,k)=>`<div class="bin" data-bin="${k}" role="button" tabindex="0"><b>${esc(n)}</b><div class="in">${items.filter(x=>x.at===k).map(chip).join('')}</div></div>`).join('')}</div>
+    <div class="row"><span class="small">разложено ${items.filter(x=>x.at>=0).length} из ${items.length}</span><button class="btn b-or" id="chk" ${items.some(x=>x.at<0)?'disabled':''}>Проверить</button></div></div>`;
+    b.querySelectorAll('.chip').forEach(c=>{c.onclick=e=>{e.stopPropagation();const j=+c.dataset.j;const z=c.closest('[data-bin]');if(sel!=null&&sel!==j&&z){items.find(x=>x.j===sel).at=+z.dataset.bin;sel=null}else sel=sel===j?null:j;draw()};
+      c.ondragstart=e=>{e.dataTransfer.setData('text/plain',c.dataset.j)}});
+    b.querySelectorAll('[data-bin]').forEach(z=>{const k=+z.dataset.bin;
+      z.onclick=()=>{if(sel==null)return;items.find(x=>x.j===sel).at=k;sel=null;draw()};
+      z.onkeydown=e=>{if(e.key==='Enter'&&sel!=null){items.find(x=>x.j===sel).at=k;sel=null;draw()}};
+      z.ondragover=e=>{e.preventDefault();z.classList.add('hot')};z.ondragleave=()=>z.classList.remove('hot');
+      z.ondrop=e=>{e.preventDefault();const j=+e.dataTransfer.getData('text/plain');items.find(x=>x.j===j).at=k;sel=null;draw()}});
+    const ch=b.querySelector('#chk');if(ch)ch.onclick=check;
+  };
+  const check=()=>{let ok=0;
+    b.querySelectorAll('.chip').forEach(c=>{const it=items.find(x=>x.j===+c.dataset.j);c.disabled=true;c.draggable=false;
+      if(it.at===it.bin){ok++;c.classList.add('ok')}else{c.classList.add('bad');c.insertAdjacentHTML('beforeend',`<em>→ ${esc(t.bins[it.bin])}</em>`)}});
+    b.querySelectorAll('[data-bin]').forEach(z=>{z.onclick=null;z.ondrop=null});
+    const row=b.querySelector('.row');row.innerHTML=`<span class="fb ${ok===items.length?'ok':'bad'}">Верно ${ok} из ${items.length}</span><button class="btn b-nv">Дальше</button>`;
+    row.querySelector('button').onclick=()=>next(ok)};
+  draw();
+}
+function orderer(b,t){
+  let list=shuf(t.items);while(list.join()===t.items.join())list=shuf(t.items);
+  const draw=(done)=>{const chk=done!=null;
+    b.innerHTML=`<div class="task"><h3>Расставь</h3><p class="how">${esc(t.q)}: сверху — самое раннее событие.</p>
+    <div class="ord">${list.map((x,i)=>{const pos=t.items.indexOf(x);const cls=chk?(pos===i?' ok':' bad'):'';
+      return `<div class="oi${cls}"><span class="n">${i+1}</span><span>${esc(x)}</span>${chk?(pos===i?'':`<em>место ${pos+1}</em>`):`<button aria-label="выше" data-u="${i}" ${i===0?'disabled':''}>↑</button><button aria-label="ниже" data-d="${i}" ${i===list.length-1?'disabled':''}>↓</button>`}</div>`}).join('')}</div>
+    <div class="row">${chk?`<span class="fb ${done===list.length?'ok':'bad'}">На своём месте ${done} из ${list.length}</span><button class="btn b-nv" id="nx">Дальше</button>`:`<span class="small">двигай стрелками</span><button class="btn b-or" id="chk">Проверить</button>`}</div></div>`;
+    b.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{const i=+x.dataset.u;[list[i-1],list[i]]=[list[i],list[i-1]];draw()});
+    b.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{const i=+x.dataset.d;[list[i+1],list[i]]=[list[i],list[i+1]];draw()});
+    const c=b.querySelector('#chk');if(c)c.onclick=()=>{const ok=list.filter((x,i)=>t.items.indexOf(x)===i).length;draw(ok)};
+    const n=b.querySelector('#nx');if(n)n.onclick=()=>next(done)};
+  draw(null);
+}
+function result(b){
+  const r=cur.r,mx=regMax(r),p=cur.pts/mx,stars=p>=.9?3:p>=.6?2:p>0?1:0;
+  const prev=st[r.id];if(prev==null||cur.pts>prev){st[r.id]=cur.pts;save()}
+  const left=R.filter(x=>st[x.id]==null);
+  b.innerHTML=`<div class="res"><img src="assets/cats/${stars===3?'sparkle':stars===2?'glasses':'lying'}.webp" alt=""><div class="big">${cur.pts} из ${mx}</div><div class="stars" aria-label="звёзд: ${stars}">${[0,1,2].map(i=>`<span style="color:${i<stars?'var(--or)':'#d9dde8'}">★</span>`).join('')}</div>
+  <p>${r.tasks.map((t,i)=>TL(t)+': '+cur.res[i]+' из '+maxOf(t)).join(' · ')}</p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn b-wh" id="again">Ещё раз</button><button class="btn b-or" id="tomap">${left.length?'На карту':'Итог'}</button></div></div>`;
+  b.querySelector('#again').onclick=()=>open(r.id);b.querySelector('#tomap').onclick=close;
+}
+$('#reset').onclick=()=>{st={};save();drawMap()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(cur)close();else if(!$('#game').hidden){$('#game').hidden=true;$('#game').innerHTML=''}}});
+function rules(){const gm=$('#game');gm.hidden=false;
+  gm.innerHTML=`<div class="gbox" style="--c:#1f3c8f" role="dialog" aria-modal="true" aria-label="Правила"><div class="ghead"><div><h2>Как играть</h2><small>Русско-японская война, 1904–1905</small></div><button class="x" aria-label="Закрыть">×</button></div><div class="gbody">
+  <div class="res" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;text-align:left;padding:0"><img src="assets/cats/glasses.webp" alt="" style="width:110px"><div><p style="margin:0;font-size:18px">На карте восемь точек — от КВЖД до мира в Портсмуте. Нажми на любую: внутри три испытания подряд. За каждый верный ответ — очко, всего ${TOTAL} очков. Пройди Портсмут — и карта изменится по условиям мира.</p>
+  <div class="legs"><span><i style="background:var(--pu)"></i>политика</span><span><i style="background:var(--navy)"></i>море</span><span><i style="background:var(--or)"></i>суша</span><span><i style="background:#4f72cf"></i>мир</span></div></div></div>
+  <div class="rul">
+  <div class="ru"><span class="num">1</span><div><h3>Даторубка</h3><p>Событие — выбери дату (или число) из четырёх. На каждый ответ <span class="tm">15 секунд</span>, полоска под вопросом показывает, сколько осталось. Не успел — ошибка.</p></div></div>
+  <div class="ru"><span class="num">2</span><div><h3>Знай личность</h3><p>Читаешь описание — выбираешь из четырёх. Иногда угадываешь не человека, а страну, корабль или место. Без таймера.</p></div></div>
+  <div class="ru"><span class="num">3</span><div><h3>Расставь</h3><p>Разложи карточки по колонкам (нажми на карточку, потом на колонку, или перетащи) или выстрой события по порядку стрелками ↑↓. Когда всё на местах — «Проверить».</p></div></div>
+  <div class="ru"><span class="num">★</span><div><h3>Итог</h3><p>После каждой точки — очки и до трёх звёзд. Пройди все восемь — и узнаешь свою судьбу: не сдашься, как «Варяг», или застрянешь в Цусимском проливе. Точку можно перепройти — засчитывается лучший результат.</p></div></div>
+  </div><div style="text-align:center"><button class="btn b-or" id="go">Поехали!</button></div></div></div>`;
+  const c=()=>{gm.hidden=true;gm.innerHTML='';try{localStorage.setItem('karta-rjw-rules','1')}catch(e){}};gm.querySelector('.x').onclick=c;gm.querySelector('#go').onclick=c}
+$('#rulesBtn').onclick=rules;
+const start=d=>{load(d);drawMap();let seen=null;try{seen=localStorage.getItem('karta-rjw-rules')}catch(e){}if(!seen)rules()};
+window.claude?.hot?.snapshot?.(()=>({st}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
